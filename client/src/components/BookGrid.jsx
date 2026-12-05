@@ -6,14 +6,13 @@ export default function BookGrid({ search, genreId }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [sortBy, setSortBy] = useState('title'); // Stretch Goal: Sort Control
+  const [sortBy, setSortBy] = useState('title');
 
   useEffect(() => {
     const fetchBooks = async () => {
       setLoading(true);
       setError(null);
       try {
-        // Build query string based on props
         const params = new URLSearchParams();
         if (search) params.append('search', search);
         if (genreId) params.append('genreId', genreId);
@@ -30,7 +29,6 @@ export default function BookGrid({ search, genreId }) {
     fetchBooks();
   }, [search, genreId]);
 
-  // Stretch Goal: Skeleton Loading UI
   if (loading) {
     return (
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1rem' }}>
@@ -44,16 +42,14 @@ export default function BookGrid({ search, genreId }) {
   if (error) return <p style={{ color: 'red' }}>{error}</p>;
   if (books.length === 0) return <p>No books found matching your criteria.</p>;
 
-  // Stretch Goal: Sort logic
   const sortedBooks = [...books].sort((a, b) => {
-    if (sortBy === 'title') return a.title.localeCompare(b.title);
-    if (sortBy === 'author') return a.author.localeCompare(b.author);
+    if (sortBy === 'title') return (a.title || '').localeCompare(b.title || '');
+    if (sortBy === 'author') return (a.author || '').localeCompare(b.author || '');
     return 0;
   });
 
   return (
     <div>
-      {/* Stretch Goal: Sort Control */}
       <div style={{ marginBottom: '1rem' }}>
         <label>Sort by: </label>
         <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
