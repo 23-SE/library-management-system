@@ -13,7 +13,8 @@ async function bootstrap() {
       transform: true, // automatically transform payloads to be objects typed according to their DTO classes
     }),
   );
-  app.enableCors();
+  // allow the deployed frontend, or any origin when unset (local dev)
+  app.enableCors({origin: process.env.FRONTEND_URL ?? true});
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();
