@@ -19,6 +19,7 @@
 - First Render build failed with "Unknown command: prisma": the build command used `npm prisma` instead of `npx prisma`. Corrected.
 - `dotenv` was imported in `main.ts` but not in `package.json`. Added it as an explicit dependency.
 - CORS now allows the deployed frontend through `FRONTEND_URL`.
+- Live catalog showed "Failed to fetch": `FRONTEND_URL` on Render still held a placeholder, so the browser blocked the API calls (CORS). Set it to the Vercel URL, with no trailing slash, and the API redeployed.
 
 ## Known follow-ups
 - `npm audit` reports vulnerabilities. Not fixed today, to avoid breaking upgrades.
