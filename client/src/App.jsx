@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage.jsx';
 import BookDetail from './pages/BookDetail.jsx';
+import ReadingListPage from './pages/ReadingListPage.jsx';
 import { ReadingListProvider } from './context/ReadingListContext.jsx';
 import Navbar from './components/Navbar.jsx';
 import LoginPage from './pages/LoginPage.jsx';
@@ -15,17 +16,18 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/books/:id" element={<BookDetail />} />
-        <Route path='/login' element={<LoginPage/>} />
-        <Route path='/register' element={<RegisterPage />} />
+        <Route path="/reading-list" element={<ReadingListPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route
-          path='/book-space'
+          path="/book-space"
           element={
             <ProtectedRoute>
               <SpaceBookingPage />
             </ProtectedRoute>
           }
         />
-    </Routes>
+      </Routes>
     </ReadingListProvider>
   );
 }
