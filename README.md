@@ -30,5 +30,9 @@ E2E tests need a local Postgres. They refuse to run against any non-local databa
 ## Screenshots
 (add after the UI pass)
 
+## Known Limitations
+- new Date().toISOString() gives the UTC date, so the "past date" check can be off by a day near midnight in other time zones.
+- Times compare as strings, which only works for zero-padded HH:MM. Make sure the DTO enforces that format.
+
 ## Team
 See CONTRIBUTIONS.md. Deployment details are in DEPLOYMENT.md.
