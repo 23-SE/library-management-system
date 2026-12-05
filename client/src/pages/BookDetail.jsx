@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
@@ -17,7 +18,9 @@ export default function BookDetail() {
     fetch(`${API}/books/${id}`)
       .then((res) => {
         if (!res.ok) {
-          throw new Error(res.status === 404 ? 'Book not found' : 'Failed to load book');
+          throw new Error(
+            res.status === 404 ? 'Book not found' : 'Failed to load book'
+          );
         }
         return res.json();
       })
@@ -36,19 +39,64 @@ export default function BookDetail() {
     };
   }, [id]);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <main><p>Loading book details...</p></main>;
+  if (error) return <main><p className="error">{error}</p></main>;
+  if (!book) return <main><p>Book not found.</p></main>;
+
+  const initial = book.title?.charAt(0)?.toUpperCase() || 'B';
 
   return (
-    <div>
-      <Link to="/">Back to catalog</Link>
-      <h1>{book.title}</h1>
-      <p>Author: {book.author}</p>
-      <p>Genre: {book.genre.name}</p>
-      <p>ISBN: {book.isbn}</p>
-      <p>
-        {book.availableCopies} of {book.totalCopies} copies available
-      </p>
-    </div>
+    <main className="detail-page">
+      <Link to="/" className="back-link">
+        ← Back to catalogue
+      </Link>
+
+      <div className="detail-layout">
+        <div className="detail-cover">
+          <span>{initial}</span>
+          <small>LIBRARY COLLECTION</small>
+        </div>
+
+        <section className="book-detail">
+          <span className="section-label">
+            {book.genre?.name || 'GENERAL COLLECTION'}
+          </span>
+
+          <h1>{book.title}</h1>
+
+          <p className="detail-author">
+            Written by {book.author}
+          </p>
+
+          <div className="detail-information">
+            <div>
+              <span>ISBN</span>
+              <strong>{book.isbn || 'Not available'}</strong>
+            </div>
+
+            <div>
+              <span>Genre</span>
+              <strong>{book.genre?.name || 'Not specified'}</strong>
+            </div>
+
+            <div>
+              <span>Total copies</span>
+              <strong>{book.totalCopies}</strong>
+            </div>
+
+            <div>
+              <span>Available copies</span>
+              <strong>{book.availableCopies}</strong>
+            </div>
+          </div>
+
+          <p className="availability-note">
+            {Number(book.availableCopies) > 0
+              ? 'This book is currently available in the library.'
+              : 'This book is currently unavailable.'}
+          </p>
+        </section>
+      </div>
+    </main>
   );
 }
