@@ -20,6 +20,12 @@ React (Vite), NestJS, TypeScript, PostgreSQL (Supabase), Prisma, JWT auth, Jest 
 
 ## Tests
 `cd api && npm test`
+Unit tests: `cd api && npm test`
+
+E2E tests need a local Postgres. They refuse to run against any non-local database.
+1. `docker run --name lib-test-db -e POSTGRES_PASSWORD=test -e POSTGRES_DB=library_test -p 5433:5432 -d postgres:16`
+2. In a fresh terminal: `export DATABASE_URL="postgresql://postgres:test@localhost:5433/library_test" DIRECT_URL="postgresql://postgres:test@localhost:5433/library_test" JWT_SECRET="e2e-secret"`
+3. `cd api && npx prisma migrate deploy && npm run test:e2e`
 
 ## Screenshots
 (add after the UI pass)
