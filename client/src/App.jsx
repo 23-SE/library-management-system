@@ -1,10 +1,10 @@
 import { Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage';
 import BookDetail from './pages/BookDetail';
-import Login from './pages/Login';
-import Register from './pages/Register';
-import ReadingList from './pages/ReadingList';
-import SpaceBooking from './pages/SpaceBooking';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import ReadingListPage from './pages/ReadingListPage';
+import SpaceBookingPage from './pages/SpaceBookingPage';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 
@@ -15,17 +15,16 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/books/:id" element={<BookDetail />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/register" element={<Register />} />
-        
         <Route path="/reading-list" element={
           <ProtectedRoute>
-            <ReadingList />
+            <ReadingListPage />
           </ProtectedRoute>
         } />
-        <Route path="/booking" element={
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route path="/book-space" element={
           <ProtectedRoute>
-            <SpaceBooking />
+            <SpaceBookingPage />
           </ProtectedRoute>
         } />
       </Routes>
