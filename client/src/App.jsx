@@ -1,31 +1,37 @@
 import { Routes, Route } from 'react-router-dom';
-import HomePage from './pages/HomePage.jsx';
-import BookDetail from './pages/BookDetail.jsx';
-import { ReadingListProvider } from './context/ReadingListContext.jsx';
-import Navbar from './components/Navbar.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import RegisterPage from './pages/RegisterPage.jsx';
-import ProtectedRoute from './components/ProtectedRoute.jsx';
-import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
+import HomePage from './pages/HomePage';
+import BookDetail from './pages/BookDetail';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ReadingList from './pages/ReadingList';
+import SpaceBooking from './pages/SpaceBooking';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
 
-export default function App() {
+function App() {
   return (
-    <ReadingListProvider>
+    <div>
       <Navbar />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/books/:id" element={<BookDetail />} />
-        <Route path='/login' element={<LoginPage/>} />
-        <Route path='/register' element={<RegisterPage />} />
-        <Route
-          path='/book-space'
-          element={
-            <ProtectedRoute>
-              <SpaceBookingPage />
-            </ProtectedRoute>
-          }
-        />
-    </Routes>
-    </ReadingListProvider>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        
+        {/* Protected Routes */}
+        <Route path="/reading-list" element={
+          <ProtectedRoute>
+            <ReadingList />
+          </ProtectedRoute>
+        } />
+        <Route path="/booking" element={
+          <ProtectedRoute>
+            <SpaceBooking />
+          </ProtectedRoute>
+        } />
+      </Routes>
+    </div>
   );
 }
+
+export default App;
