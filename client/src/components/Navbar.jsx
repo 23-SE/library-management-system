@@ -19,8 +19,8 @@ export default function Navbar() {
     <header className="site-header">
       <nav className="navbar">
         <Link to="/" className="navbar-brand">
-          <span className="navbar-icon" aria-hidden="true">L</span>
-          <span>Library<span className="brand-dot">.</span></span>
+          <span className="navbar-icon" aria-hidden="true">S</span>
+          <span>SilentSE23 Library<span className="brand-dot">.</span></span>
         </Link>
 
         <div className="navbar-links">
