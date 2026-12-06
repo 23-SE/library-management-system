@@ -50,7 +50,6 @@ Client (`client/.env`): `VITE_API_URL` (the API address).
 - Free hosting: the API sleeps when idle, so the first request can take about a minute.
 - Book covers are looked up by title from Open Library at runtime. If it is slow or unreachable, a letter tile is shown instead.
 - The catalog loads up to 50 books and has no page controls yet.
-- The Vercel client is deployed manually with the Vercel CLI, not automatically on every merge.
 - `npm audit` reports vulnerabilities that were not upgraded before submission, to avoid breaking changes.
 - E2E tests need a local Postgres (see Tests).
 - Borrow requests with fine calculation and librarian-only admin routes (API, covered by unit and e2e tests)
