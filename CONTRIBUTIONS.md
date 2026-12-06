@@ -10,12 +10,7 @@ Each member's entry. Links point to merged pull requests.
 3. [docs](https://github.com/23-SE/library-management-system/pull/3)
 4. [Jest ESM fix and e2e suite](https://github.com/23-SE/library-management-system/pull/6)
 
-- What I would improve: more e2e coverage; I merged two deployment PRs without a review because no teammate was available, and **** reviewed them afterwards
-
-## Grace
-- What I built:
-- Pull requests / commits:
-- What I would improve:
+- What I would improve: more e2e coverage; I merged two deployment PRs without a review because no teammate was available, and Kelly reviewed them afterwards
 
 ## Grace
   - **What I built:**
