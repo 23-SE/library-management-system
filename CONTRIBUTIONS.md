@@ -64,15 +64,27 @@ Each member's entry. Links point to merged pull requests.
   - Optimise database queries and indexing as the application grows.:
 
 ## Kelly
-- What I built:- Integrated the Week 3 Frontend (Library Catalog & Search) into the main project.
-  - Built the `HomePage` routing, state management, and genre filtering.
-  - Developed the `BookGrid` component with fetch logic, skeleton loading states, and error handling.
-  - Implemented the `SearchBar` with a 400ms debounce to prevent API spam.
-  - Added the `BookCard` component for rendering book details.
-  - Resolved complex Git merge conflicts in `App.jsx`, `main.jsx`, and `index.css` to integrate frontend code with the team's backend auth flow.
+## Kelly
 
-- Pull requests / commits: - Branch: `feature/kelly-catalog`
-  - [Pull Request #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
-- What I would improve:  - Add a "sort" feature to the backend so the frontend doesn't have to handle sorting client-side.
-  - Improve the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
-  - Add more comprehensive E2E tests specifically for the search and genre filter flows.
+- **What I built:**
+  - Integrated the Frontend (Library Catalog & Search) into the main team project.
+  - Developed the `HomePage` routing, managed search state, and implemented genre filtering.
+  - Built the `BookGrid` component featuring fetch logic, skeleton loading states, and graceful error/empty states.
+  - Implemented the `SearchBar` with a 400ms debounce to optimize API calls during user input.
+  - Created the `BookCard` component for rendering individual book details and availability.
+  - Added responsive styling and applied the `@keyframes pulse` animation for the skeleton loading UI.
+  - Resolved complex Git merge conflicts across `App.jsx`, `main.jsx`, and `index.css` to successfully integrate the frontend with the team's backend auth flow.
+
+- **Pull requests / commits:**
+  - Branch: `feature/kelly-catalog`
+  - Pull request: [PR #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
+  - Key commits: 
+    - `feat: integrate frontend catalog and search`
+    - `fix: clean up main.jsx and App.jsx routing`
+    - `fix: resolve merge conflicts and clean duplicate code`
+
+- **What I would improve:**
+  - Add automated unit and E2E tests specifically for the search and genre filter flows.
+  - Implement backend sorting so the frontend doesn't have to handle sorting client-side.
+  - Enhance the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
+  - Add a caching mechanism for the catalog data to reduce redundant API requests when switching between genres.
