@@ -64,6 +64,15 @@ Each member's entry. Links point to merged pull requests.
   - Optimise database queries and indexing as the application grows.:
 
 ## Kelly
-- What I built:
-- Pull requests / commits:
-- What I would improve:
+- What I built:- Integrated the Week 3 Frontend (Library Catalog & Search) into the main project.
+  - Built the `HomePage` routing, state management, and genre filtering.
+  - Developed the `BookGrid` component with fetch logic, skeleton loading states, and error handling.
+  - Implemented the `SearchBar` with a 400ms debounce to prevent API spam.
+  - Added the `BookCard` component for rendering book details.
+  - Resolved complex Git merge conflicts in `App.jsx`, `main.jsx`, and `index.css` to integrate frontend code with the team's backend auth flow.
+
+- Pull requests / commits: - Branch: `feature/kelly-catalog`
+  - [Pull Request #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
+- What I would improve:  - Add a "sort" feature to the backend so the frontend doesn't have to handle sorting client-side.
+  - Improve the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
+  - Add more comprehensive E2E tests specifically for the search and genre filter flows.
