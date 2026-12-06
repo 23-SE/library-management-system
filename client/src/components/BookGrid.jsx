@@ -16,9 +16,10 @@ export default function BookGrid({ search, genreId }) {
         const params = new URLSearchParams();
         if (search) params.append('search', search);
         if (genreId) params.append('genreId', genreId);
+        params.append('limit', '50');
 
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/books?${params.toString()}`);
-        setBooks(res.data);
+        setBooks(res.data.data ?? []);
       } catch (err) {
         setError('Failed to load books. Please try again.');
       } finally {
