@@ -40,11 +40,28 @@ Each member's entry. Links point to merged pull requests.
   - Improve accessibility and keyboard navigation.
   - Integrate the Reading List with the backend so saved books can be synchronised across devices.
   - Add more user feedback when books are added to or removed from the list.
-
 ## Gilton
-- What I built:
-- Pull requests / commits:
-- What I would improve:
+
+- **What I built:**
+  - Designed and implemented the relational database schema using Prisma ORM and Supabase PostgreSQL.
+  - Modelled the core entities (User, Book and Genre), including the Role enum (PATRON and LIBRARIAN).
+  - Established relationships between Book and Genre using foreign keys and Prisma relations.
+  - Migrated the Prisma schema to the hosted Supabase PostgreSQL database.
+  - Developed and executed a seed script containing at least four genres and fifteen books.
+  - Integrated Prisma with NestJS by implementing PrismaService for database connectivity.
+  - Documented database schema decisions and the rationale behind the relational data model in the README.
+
+- **Pull requests / commits:**
+  - Prisma schema design and implementation.
+  - Database migrations and seeding.
+  - NestJS Prisma integration.
+  - README schema documentation.
+  - PR/commit links: To be added.
+
+- **What I would improve:**
+  - Add automated tests for database operations and relationships.
+  - Improve migration rollback and recovery procedures.
+  - Optimise database queries and indexing as the application grows.:
 
 ## Kelly
 - What I built:
