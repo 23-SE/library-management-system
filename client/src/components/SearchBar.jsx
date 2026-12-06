@@ -12,6 +12,7 @@ export default function SearchBar({ onSearch, delay = 400 }) {
 
   return (
     <input
+      className="search-input"
       type="search"
       placeholder="Search by title or author"
       value={value}
