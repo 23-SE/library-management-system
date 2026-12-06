@@ -1,3 +1,24 @@
+feature/kelly-catalog
+/* Base styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f9f9f9;
+}
+
+/* Skeleton animation keyframes */
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* Grid layout */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
 
@@ -227,9 +248,20 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 22px;
+main
 }
 
+/* Card styles */
 .book-card {
+feature/kelly-catalog
+  display: block;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
   padding: 0;
   overflow: hidden;
   border: 1px solid #e7edef;
@@ -1092,6 +1124,9 @@ main {
     padding: 45px 20px;
   }
 }
+ feature/kelly-catalog
+main
+
 
 .book-cover-image {
   display: block;
@@ -1240,3 +1275,4 @@ main {
     flex-direction: column;
   }
 }
+main

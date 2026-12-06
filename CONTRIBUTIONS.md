@@ -23,25 +23,70 @@ Each member's entry. Links point to merged pull requests.
   - Updated the book details page with loading and error handling.
   - Added and refined frontend styling, including responsive layouts.
   - Updated the client `.gitignore`.
+  - Implemented the Book Reviews and Star Ratings feature, allowing authenticated users to rate books from 1 to 5 stars and submit written reviews.
+  - Developed backend review endpoints for retrieving and submitting reviews.
+  - Added validation to ensure ratings are between 1 and 5 and comments do not exceed 1,000 characters.
+  - Prevented users from submitting multiple reviews for the same book.
+  - Implemented average rating and total review calculations.
+  - Integrated reviews into the frontend Book Details page, including review forms, star ratings and reader comments.
+  - Added book cover thumbnails using the Open Library API, with fallback images when covers are unavailable.
+  - Updated the application branding to SilentSE23 Library, including the navigation bar, browser title and favicon.
 
 - **Pull requests / commits:**
-  - Branch: `feature/readingList-Grace`
-  - Commit: `248d383`
-  - Message: `feat: implement reading list and improve library UI`
-  - Pull request: (https://github.com/23-SE/library-management-system/pull/new/feature/readingList-Grace)
+  - Branch: `feature/readingList-Grace`/ `feature/book-reviews-Grace`
+  - Commit: `248d383`/ `726d5ba`
+  - Message: `feat: implement reading list and improve library UI`/ `feat: add book reviews, ratings and thumbnails`
+  - Pull request: (https://github.com/23-SE/library-management-system/pull/5)/(https://github.com/23-SE/library-management-system/pull/8)
 
 - **What I would improve:**
   - Add automated tests for Reading List functionality.
   - Improve accessibility and keyboard navigation.
   - Integrate the Reading List with the backend so saved books can be synchronised across devices.
   - Add more user feedback when books are added to or removed from the list.
+feature/book-reviews-Grace
+  - Improve automated testing for authentication, review submission and duplicate-review prevention.
+  - Add pagination and filtering for books and reviews.
 
+main
 ## Gilton
-- What I built:
-- Pull requests / commits:
-- What I would improve:
+
+- **What I built:**
+  - Designed and implemented the relational database schema using Prisma ORM and Supabase PostgreSQL.
+  - Modelled the core entities (User, Book and Genre), including the Role enum (PATRON and LIBRARIAN).
+  - Established relationships between Book and Genre using foreign keys and Prisma relations.
+  - Migrated the Prisma schema to the hosted Supabase PostgreSQL database.
+  - Developed and executed a seed script containing at least four genres and fifteen books.
+  - Integrated Prisma with NestJS by implementing PrismaService for database connectivity.
+  - Documented database schema decisions and the rationale behind the relational data model in the README.
+
+- **Pull requests / commits:**
+  - Prisma schema design and implementation.
+  - Database migrations and seeding.
+  - NestJS Prisma integration.
+  - README schema documentation.
+  - PR/commit links: To be added.
+
+- **What I would improve:**
+  - Add automated tests for database operations and relationships.
+  - Improve migration rollback and recovery procedures.
+  - Optimise database queries and indexing as the application grows.:
 
 ## Kelly
+feature/book-reviews-Grace
 - What I built:
 - Pull requests / commits:
 - What I would improve:
+- 
+- What I built:- Integrated the Week 3 Frontend (Library Catalog & Search) into the main project.
+  - Built the `HomePage` routing, state management, and genre filtering.
+  - Developed the `BookGrid` component with fetch logic, skeleton loading states, and error handling.
+  - Implemented the `SearchBar` with a 400ms debounce to prevent API spam.
+  - Added the `BookCard` component for rendering book details.
+  - Resolved complex Git merge conflicts in `App.jsx`, `main.jsx`, and `index.css` to integrate frontend code with the team's backend auth flow.
+
+- Pull requests / commits: - Branch: `feature/kelly-catalog`
+  - [Pull Request #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
+- What I would improve:  - Add a "sort" feature to the backend so the frontend doesn't have to handle sorting client-side.
+  - Improve the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
+  - Add more comprehensive E2E tests specifically for the search and genre filter flows.
+main
