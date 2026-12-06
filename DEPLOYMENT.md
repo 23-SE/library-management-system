@@ -12,7 +12,7 @@
 - Deployed with the Vercel CLI from `client/`, with `VITE_API_URL` set to the API URL
 - `vercel.json` rewrites all paths to `index.html` for React Router
 - Live URL: https://library-management-system-capstone.vercel.app/
-- Commit deployed: 72a8459 
+- Commit deployed: 31955c4
 
 ## Issues and fixes
 - Local start failed with "JwtStrategy requires a secret or key": `JWT_SECRET` was missing from the local `.env`. Added it and listed it in `.env.example`.

@@ -47,9 +47,9 @@ export default function HomePage() {
           </div>
 
           <div className="genre-filter">
-            <label htmlFor="genre-filter">Filter by genre</label>
             <select
               id="genre-filter"
+              aria-label="Filter by genre"
               value={genreId}
               onChange={(e) => setGenreId(e.target.value)}
             >
