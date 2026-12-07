@@ -47,7 +47,7 @@ Each member's entry. Links point to merged pull requests.
 - What I would improve:
 
 ## Kelly
-- What I built:- What I built: 
+- What I built:
   - Integrated the Week 3 Frontend (Library Catalog & Search) into the main project.
   - Built the `HomePage` routing, state management, and genre filtering.
   - Developed the `BookGrid` component with fetch logic, skeleton loading states, and error handling.
