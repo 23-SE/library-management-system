@@ -61,5 +61,24 @@ Client (`client/.env`): `VITE_API_URL` (the API address).
 - `GET /genres` returns a plain array.
 - Librarian-only routes return 403 for patrons and 401 without a token.
 
+## Schema Decisions
+
+### Why `Book` References `Genre` Rather Than Embedding It
+
+In `api/prisma/schema.prisma`, `Genre` is modeled as its own table (`id`, `name`, `slug`) and `Book` links to it via a `genreId` foreign key (`@relation(fields: [genreId], references: [id])` with `@@index([genreId])`) rather than embedding genre strings or objects inside each `Book` row:
+
+1. **Single source of truth:** Updating a genre's display `name` or URL `slug` happens in one row on `Genre` instead of updating every matching `Book` record.
+2. **Referential integrity & consistent filtering:** Unique constraints on `Genre.name` and `Genre.slug` plus the foreign key on `Book.genreId` prevent typos/variants (e.g., `"Sci-Fi"` vs `"Science Fiction"`) from fragmenting catalog filters.
+3. **Independent lifecycle:** Genres can exist and be listed on `GET /genres` even when zero books are currently assigned to them.
+4. **Indexed joins and aggregations:** `@@index([genreId])` supports fast SQL filtering and per-genre counts without scanning unstructured text.
+5. **Explicit deletion rules:** Relational foreign keys let the schema enforce `ON DELETE RESTRICT` (preventing removal of genres with books) while cascade rules on `Review` (`onDelete: Cascade`) and `SetNull` on `BorrowRequest.bookId` protect historical records.
+
+### Prisma vs. Document Database Modeling
+
+Modeling in Prisma + PostgreSQL differs from a document database (such as MongoDB) in two main ways:
+
+- **Schema-enforced relations and migrations:** Rather than embedding subdocuments and enforcing references in application code, Prisma declares foreign keys and unique constraints (`@@unique([bookId, userId])` on `Review`) in `schema.prisma` and tracks every change as deterministic SQL files in `api/prisma/migrations/`.
+- **Generated type-safe joins:** `prisma.book.findMany({ include: { genre: true, reviews: true } })` returns compile-time typed nested results directly from the relational schema.
+
 ## Team
 See CONTRIBUTIONS.md. Deployment details are in DEPLOYMENT.md.
