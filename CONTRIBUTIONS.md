@@ -47,7 +47,6 @@ feature/book-reviews-Grace
   - Improve automated testing for authentication, review submission and duplicate-review prevention.
   - Add pagination and filtering for books and reviews.
 
-main
 ## Gilton
 
 - **What I built:**
@@ -57,19 +56,20 @@ main
   - Migrated the Prisma schema to the hosted Supabase PostgreSQL database.
   - Developed and executed a seed script containing at least four genres and fifteen books.
   - Integrated Prisma with NestJS by implementing PrismaService for database connectivity.
-  - Documented database schema decisions and the rationale behind the relational data model in the README.
+  - Documented database schema decisions and the rationale behind the relational data model in the README and `docs/schema-design.md`.
 
 - **Pull requests / commits:**
+  - Branch: `feat/design-and-migration-of-schema`
   - Prisma schema design and implementation.
   - Database migrations and seeding.
   - NestJS Prisma integration.
-  - README schema documentation.
-  - PR/commit links: To be added.
+  - README schema documentation and `docs/schema-design.md`.
+  - PR/commit links: To be added after opening PR from `feat/design-and-migration-of-schema`.
 
 - **What I would improve:**
   - Add automated tests for database operations and relationships.
   - Improve migration rollback and recovery procedures.
-  - Optimise database queries and indexing as the application grows.:
+  - Optimise database queries and indexing as the application grows.
 
 ## Kelly
 ## Kelly
