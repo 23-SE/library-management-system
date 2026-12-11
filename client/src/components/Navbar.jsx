@@ -41,7 +41,10 @@ export default function Navbar() {
             <NavLink to="/my-requests" className={linkClass}>My Requests</NavLink>
           )}
           {token && getRole() === 'LIBRARIAN' && (
+            <>
             <NavLink to="/librarian" className={linkClass}>Manage Requests</NavLink>
+            <NavLink to="/librarian/books" className={linkClass}>Manage Books</NavLink>
+            </>
           )}
         </div>
 

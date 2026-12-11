@@ -38,6 +38,7 @@ model Book {
   author          String
   isbn            String          @unique
   coverUrl        String?
+  isActive        Boolean         @default(true)
   totalCopies     Int             @default(1)
   availableCopies Int             @default(1)
   createdAt       DateTime        @default(now())

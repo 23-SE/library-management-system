@@ -1,5 +1,5 @@
 import {Type} from 'class-transformer';
-import {IsInt, IsOptional, Max, Min} from 'class-validator';
+import {IsIn, IsInt, IsOptional, Max, Min} from 'class-validator';
 
 export class ListBooksDto {
   @IsInt()
@@ -25,4 +25,7 @@ export class ListBooksDto {
   @Type(() => String)
   search?: string;
 
+  @IsOptional()
+  @IsIn(['title', 'author'])
+  sortBy?: 'title' | 'author';
 }
