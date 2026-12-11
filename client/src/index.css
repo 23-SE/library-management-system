@@ -877,6 +877,17 @@ main {
   outline-offset: 3px;
 }
 
+.borrow-box { margin-top: 1rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
+.requests-page { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.table-wrap { overflow-x: auto; }
+.requests-table { width: 100%; border-collapse: collapse; }
+.requests-table th, .requests-table td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
+.request-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.status { font-size: .8rem; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; background: #eee; }
+.status-approved, .status-borrowed { background: #dbeafe; }
+.status-returned { background: #dcfce7; }
+.status-overdue, .status-cancelled { background: #fee2e2; }
+
 /* =========================================
    READING LIST PAGE
 ========================================= */

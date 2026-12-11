@@ -1,6 +1,6 @@
-
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
+import { getRole } from '../auth.js';
 
 export default function Navbar() {
   const { books } = useReadingList();
@@ -36,6 +36,13 @@ export default function Navbar() {
           <NavLink to="/book-space" className={linkClass}>
             Book a Space
           </NavLink>
+
+          {token && (
+            <NavLink to="/my-requests" className={linkClass}>My Requests</NavLink>
+          )}
+          {token && getRole() === 'LIBRARIAN' && (
+            <NavLink to="/librarian" className={linkClass}>Manage Requests</NavLink>
+          )}
         </div>
 
         <div className="navbar-actions">

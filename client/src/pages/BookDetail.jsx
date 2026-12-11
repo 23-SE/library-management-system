@@ -1,6 +1,6 @@
-
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import BorrowButton from '../components/BorrowButton';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -168,6 +168,7 @@ export default function BookDetail() {
               ? 'This book is currently available in the library.'
               : 'This book is currently unavailable.'}
           </p>
+          <BorrowButton bookId={book.id} available={Number(book.availableCopies)} />
         </section>
       </div>
 
