@@ -33,7 +33,7 @@ export default function BorrowButton({bookId, available}) {
     
     return (
         <div className="borrow-box">
-        <button type="button" onClick={handleClick} disabled={state !== 'idle' || available <= 0}>
+        <button type="button" className="btn btn-primary" onClick={handleClick} disabled={state !== 'idle' || available <= 0}>
             {label}
         </button>
         {message && <p className={state === 'done' ? 'success' : 'error'}>{message}</p>}
