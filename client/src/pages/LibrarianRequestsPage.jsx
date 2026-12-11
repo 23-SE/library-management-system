@@ -2,10 +2,21 @@ import { useEffect, useState } from 'react';
 import { getAllRequests, updateRequestStatus, formatDate } from '../api/borrow.js';
 
 const ACTIONS = {
-  REQUESTED: [['APPROVED', 'Approve', 'primary'], ['CANCELLED', 'Reject', 'danger']],
-  APPROVED: [['BORROWED', 'Mark borrowed', 'primary'], ['CANCELLED', 'Cancel', 'danger']],
-  BORROWED: [['RETURNED', 'Mark returned', 'primary'], ['OVERDUE', 'Mark overdue', 'secondary']],
-  OVERDUE: [['RETURNED', 'Mark returned', 'primary']],
+  REQUESTED: [
+    ['APPROVED', 'Approve', 'btn-primary'],
+    ['CANCELLED', 'Reject', 'btn-danger'],
+  ],
+  APPROVED: [
+    ['BORROWED', 'Mark borrowed', 'btn-primary'],
+    ['CANCELLED', 'Cancel', 'btn-danger'],
+  ],
+  BORROWED: [
+    ['RETURNED', 'Mark returned', 'btn-primary'],
+    ['OVERDUE', 'Mark overdue', 'btn-secondary'],
+  ],
+  OVERDUE: [
+    ['RETURNED', 'Mark returned', 'btn-primary'],
+  ],
   RETURNED: [],
   CANCELLED: [],
 };
@@ -61,11 +72,16 @@ export default function LibrarianRequestsPage() {
                   <td><span className={`status status-${r.status.toLowerCase()}`}>{r.status}</span></td>
                   <td>{formatDate(r.requestDate)}</td>
                   <td>{formatDate(r.dueDate)}</td>
-                  <td>{r.fineAmount > 0 ? r.fineAmount.toFixed(2) : '—'}</td>
+                  <td>{r.fineAmount > 0 ? r.fineAmount.toFixed(2) : '-'}</td>
                   <td className="request-actions">
                     {ACTIONS[r.status].map(([status, label, variant]) => (
-                      <button key={status} type="button" className={`btn btn-${variant}`}
-                        disabled={busyId === r.id} onClick={() => act(r.id, status)}>
+                      <button
+                        key={status}
+                        type="button"
+                        className={`btn ${variant} btn-sm`}
+                        disabled={busyId === r.id}
+                        onClick={() => act(r.id, status)}
+                      >
                         {label}
                       </button>
                     ))}

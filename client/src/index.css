@@ -714,13 +714,6 @@ main {
   line-height: 1.7;
 }
 
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 28px;
-}
-
 .auth-form label {
   margin-top: 8px;
   color: #263f4b;
