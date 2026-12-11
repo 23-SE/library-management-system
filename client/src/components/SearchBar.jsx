@@ -12,7 +12,11 @@ export default function SearchBar({ onSearch, delay = 400 }) {
 
   return (
     <input
+      id="catalogue-search"
+      name="q"
+      autoComplete="off"
       className="search-input"
+      aria-label='Search by title or author'
       type="search"
       placeholder="Search by title or author"
       value={value}

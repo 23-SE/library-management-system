@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -40,11 +41,13 @@ export default function RegisterPage() {
     <form onSubmit={handleSubmit} className="auth-form">
       <h2>Register</h2>
       {error && <p className="error">{error}</p>}
-      <input name="name" placeholder="Name"
+      <input id="register-name" name="name" autoComplete="name" placeholder="Name"
         value={form.name} onChange={handleChange} required />
-      <input name="email" type="email" placeholder="Email"
+      <input id="register-email" name="email" type="email" autoComplete="email" placeholder="Email"
         value={form.email} onChange={handleChange} required />
-      <input name="password" type="password" placeholder="Password"
+      <input id="register-phone" name="phone" type="tel" autoComplete="tel" placeholder="Phone (optional)"
+        value={form.phone} onChange={handleChange} />
+      <PasswordInput id="register-password" autoComplete="new-password" name="password" placeholder="Password"
         value={form.password} onChange={handleChange} required />
       <button type="submit" disabled={loading}>
         {loading ? 'Creating...' : 'Register'}

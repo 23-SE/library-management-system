@@ -2,10 +2,18 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import BookCard from './BookCard';
 
+const PAGE_SIZE = 8;
+
 export default function BookGrid({ search, genreId, sortBy = 'title' }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+
+  useEffect(() => {
+    setPage(1);
+  }, [search, genreId, sortBy]);
 
   useEffect(() => {
     const fetchBooks = async () => {
@@ -15,10 +23,13 @@ export default function BookGrid({ search, genreId, sortBy = 'title' }) {
         const params = new URLSearchParams();
         if (search) params.append('search', search);
         if (genreId) params.append('genreId', genreId);
-        params.append('limit', '50');
+        if (sortBy) params.append('sortBy', sortBy);
+        params.append('page', String(page));
+        params.append('limit', String(PAGE_SIZE));
 
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/books?${params.toString()}`);
         setBooks(res.data.data ?? []);
+        setTotal(res.data.total ?? 0);
       } catch (err) {
         setError('Failed to load books. Please try again.');
       } finally {
@@ -27,12 +38,12 @@ export default function BookGrid({ search, genreId, sortBy = 'title' }) {
     };
 
     fetchBooks();
-  }, [search, genreId]);
+  }, [search, genreId, sortBy, page]);
 
   if (loading) {
     return (
       <div className="book-grid">
-        {[...Array(6)].map((_, i) => (
+        {[...Array(4)].map((_, i) => (
           <div
             key={i}
             style={{
@@ -50,17 +61,39 @@ export default function BookGrid({ search, genreId, sortBy = 'title' }) {
   if (error) return <p className="error">{error}</p>;
   if (books.length === 0) return <p>No books found matching your criteria.</p>;
 
-  const sortedBooks = [...books].sort((a, b) => {
-    if (sortBy === 'title') return (a.title || '').localeCompare(b.title || '');
-    if (sortBy === 'author') return (a.author || '').localeCompare(b.author || '');
-    return 0;
-  });
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
-    <div className="book-grid">
-      {sortedBooks.map((book) => (
-        <BookCard key={book.id} book={book} />
-      ))}
-    </div>
+    <>
+      <div className="book-grid">
+        {books.map((book) => (
+          <BookCard key={book.id} book={book} />
+        ))}
+      </div>
+
+      {totalPages > 1 && (
+        <div className="pagination-bar">
+          <span>Page {page} of {totalPages}</span>
+          <div className="pagination-controls">
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={page <= 1}
+              onClick={() => setPage((p) => p - 1)}
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              disabled={page >= totalPages}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

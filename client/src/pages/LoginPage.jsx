@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 const API = import.meta.env.VITE_API_URL;
 
@@ -46,9 +47,9 @@ export default function LoginPage() {
     <form onSubmit={handleSubmit} className="auth-form">
       <h2>Login</h2>
       {error && <p className="error">{error}</p>}
-      <input name="email" type="email" placeholder="Email"
+      <input id="login-email" name="email" type="email" autoComplete="username" placeholder="Email"
         value={form.email} onChange={handleChange} required />
-      <input name="password" type="password" placeholder="Password"
+      <PasswordInput id="login-password" autoComplete="current-password" name="password" placeholder="Password"
         value={form.password} onChange={handleChange} required />
       <button type="submit" disabled={loading}>
         {loading ? 'Logging in...' : 'Login'}

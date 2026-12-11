@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import BookGrid from '../components/BookGrid.jsx';
 import SearchBar from '../components/SearchBar.jsx';
@@ -49,6 +50,7 @@ export default function HomePage() {
           <div className="genre-filter">
             <select
               id="genre-filter"
+              name="genre"
               aria-label="Filter by genre"
               value={genreId}
               onChange={(e) => setGenreId(e.target.value)}
@@ -65,6 +67,7 @@ export default function HomePage() {
           <div className="genre-filter">
             <select
               id="sort-by"
+              name="sort"
               aria-label="Sort books by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
