@@ -8,6 +8,8 @@ import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
+import MyRequestsPage from './pages/MyRequestsPage.jsx';
+import LibrarianRequestsPage from './pages/LibrarianRequestsPage.jsx';
 
 export default function App() {
   return (
@@ -27,6 +29,8 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="/my-requests" element={<ProtectedRoute><MyRequestsPage /></ProtectedRoute>} />
+        <Route path="/librarian" element={<ProtectedRoute><LibrarianRequestsPage /></ProtectedRoute>} />
         <Route path="/books" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />  
       </Routes>
