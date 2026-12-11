@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { getAllRequests, updateRequestStatus, formatDate } from '../api/borrow.js';
 
 const ACTIONS = {
-  REQUESTED: [['APPROVED', 'Approve'], ['CANCELLED', 'Reject']],
-  APPROVED: [['BORROWED', 'Mark borrowed'], ['CANCELLED', 'Cancel']],
-  BORROWED: [['RETURNED', 'Mark returned'], ['OVERDUE', 'Mark overdue']],
-  OVERDUE: [['RETURNED', 'Mark returned']],
+  REQUESTED: [['APPROVED', 'Approve', 'primary'], ['CANCELLED', 'Reject', 'danger']],
+  APPROVED: [['BORROWED', 'Mark borrowed', 'primary'], ['CANCELLED', 'Cancel', 'danger']],
+  BORROWED: [['RETURNED', 'Mark returned', 'primary'], ['OVERDUE', 'Mark overdue', 'secondary']],
+  OVERDUE: [['RETURNED', 'Mark returned', 'primary']],
   RETURNED: [],
   CANCELLED: [],
 };
@@ -63,9 +63,9 @@ export default function LibrarianRequestsPage() {
                   <td>{formatDate(r.dueDate)}</td>
                   <td>{r.fineAmount > 0 ? r.fineAmount.toFixed(2) : '—'}</td>
                   <td className="request-actions">
-                    {ACTIONS[r.status].map(([status, label]) => (
-                      <button key={status} type="button" disabled={busyId === r.id}
-                        onClick={() => act(r.id, status)}>
+                    {ACTIONS[r.status].map(([status, label, variant]) => (
+                      <button key={status} type="button" className={`btn btn-${variant}`}
+                        disabled={busyId === r.id} onClick={() => act(r.id, status)}>
                         {label}
                       </button>
                     ))}

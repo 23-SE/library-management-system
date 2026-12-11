@@ -2,11 +2,10 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import BookCard from './BookCard';
 
-export default function BookGrid({ search, genreId }) {
+export default function BookGrid({ search, genreId, sortBy = 'title' }) {
   const [books, setBooks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [sortBy, setSortBy] = useState('title');
 
   useEffect(() => {
     const fetchBooks = async () => {
@@ -32,15 +31,23 @@ export default function BookGrid({ search, genreId }) {
 
   if (loading) {
     return (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1rem' }}>
+      <div className="book-grid">
         {[...Array(6)].map((_, i) => (
-          <div key={i} style={{ height: '150px', backgroundColor: '#e0e0e0', borderRadius: '8px', animation: 'pulse 1.5s infinite' }} />
+          <div
+            key={i}
+            style={{
+              height: '380px',
+              backgroundColor: '#e0e0e0',
+              borderRadius: '15px',
+              animation: 'pulse 1.5s infinite',
+            }}
+          />
         ))}
       </div>
     );
   }
 
-  if (error) return <p style={{ color: 'red' }}>{error}</p>;
+  if (error) return <p className="error">{error}</p>;
   if (books.length === 0) return <p>No books found matching your criteria.</p>;
 
   const sortedBooks = [...books].sort((a, b) => {
@@ -50,20 +57,10 @@ export default function BookGrid({ search, genreId }) {
   });
 
   return (
-    <div>
-      <div style={{ marginBottom: '1rem' }}>
-        <label>Sort by: </label>
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          <option value="title">Title</option>
-          <option value="author">Author</option>
-        </select>
-      </div>
-
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1rem' }}>
-        {sortedBooks.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
-      </div>
+    <div className="book-grid">
+      {sortedBooks.map((book) => (
+        <BookCard key={book.id} book={book} />
+      ))}
     </div>
   );
 }
