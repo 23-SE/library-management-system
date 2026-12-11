@@ -1,22 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 
-export default function SearchBar({ onSearch, delay = 400 }) {
-  const [value, setValue] = useState('');
+export default function SearchBar({ onSearch }) {
+  const [query, setQuery] = useState('');
 
   useEffect(() => {
-    // wait for a pause in typing, then report upward
-    const timer = setTimeout(() => onSearch(value), delay);
-    // cleanup cancels the previous timer on every keystroke
+    const timer = setTimeout(() => {
+      onSearch(query.trim()); // Trim whitespace
+    }, 400);
+
     return () => clearTimeout(timer);
-  }, [value, delay, onSearch]);
+  }, [query, onSearch]);
 
   return (
     <input
-      className="search-input"
       type="search"
-      placeholder="Search by title or author"
-      value={value}
-      onChange={(e) => setValue(e.target.value)}
+      placeholder="Search by title or author..."
+      value={query}
+      onChange={(e) => setQuery(e.target.value)}
+      aria-label="Search books by title or author"
+      className="search-input"
     />
   );
 }

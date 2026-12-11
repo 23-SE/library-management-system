@@ -1,70 +1,49 @@
-
-import { useEffect, useState } from 'react';
-import BookGrid from '../components/BookGrid.jsx';
-import SearchBar from '../components/SearchBar.jsx';
-
-const API = import.meta.env.VITE_API_URL;
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import SearchBar from '../components/SearchBar';
+import BookGrid from '../components/BookGrid';
 
 export default function HomePage() {
-  const [search, setSearch] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
   const [genreId, setGenreId] = useState('');
   const [genres, setGenres] = useState([]);
+  const [genresLoading, setGenresLoading] = useState(true);
+  const [genresError, setGenresError] = useState(false);
 
   useEffect(() => {
-    fetch(`${API}/genres`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Could not load genres');
-        return res.json();
-      })
-      .then(setGenres)
-      .catch(() => setGenres([]));
+    axios.get(`${import.meta.env.VITE_API_URL}/genres`)
+      .then((res) => setGenres(res.data))
+      .catch((err) => setGenresError(true))
+      .finally(() => setGenresLoading(false));
   }, []);
 
   return (
-    <main className="catalogue-page">
-      <section className="page-header">
-        <span className="hero-label">YOUR NEXT CHAPTER STARTS HERE</span>
-        <h1>Discover your next favourite book.</h1>
-        <p>
-          Explore our collection, find something inspiring,
-          and save the books you want to read.
-        </p>
-      </section>
+    <div className="catalog-page">
+      <h1>Library Catalog</h1>
+      
+      <div className="catalog-controls">
+        <SearchBar onSearch={setSearchQuery} />
+        
+        {genresError ? (
+          <span className="error-text" style={{ fontSize: '14px' }}>Failed to load genres</span>
+        ) : genresLoading ? (
+          <span className="loading-text">Loading genres...</span>
+        ) : (
+          <select 
+            value={genreId} 
+            onChange={(e) => setGenreId(e.target.value)}
+            className="genre-select"
+            aria-label="Filter by genre"
+          >
+            <option value="">All Genres</option>
+            {genres.map((g) => (
+              <option key={g.id} value={g.id}>{g.name}</option>
+            ))}
+          </select>
+        )}
+      </div>
 
-      <section className="catalogue-section">
-        <div className="catalogue-heading">
-          <div>
-            <p className="section-label">EXPLORE THE COLLECTION</p>
-            <h2>Our Library Catalogue</h2>
-            <p>Find your next great read.</p>
-          </div>
-        </div>
-
-        <div className="catalogue-controls">
-          <div className="search-wrapper">
-            <span className="search-icon" aria-hidden="true">⌕</span>
-            <SearchBar onSearch={setSearch} />
-          </div>
-
-          <div className="genre-filter">
-            <select
-              id="genre-filter"
-              aria-label="Filter by genre"
-              value={genreId}
-              onChange={(e) => setGenreId(e.target.value)}
-            >
-              <option value="">All genres</option>
-              {genres.map((genre) => (
-                <option key={genre.id} value={genre.id}>
-                  {genre.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <BookGrid search={search} genreId={genreId} />
-      </section>
-    </main>
+      <BookGrid search={searchQuery} genreId={genreId} />
+    </div>
   );
 }

@@ -1,126 +1,31 @@
-
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useReadingList } from '../context/ReadingListContext.jsx';
+import { useContext } from 'react';
+import { ReadingListContext } from '../context/ReadingListContext';
 
 export default function BookCard({ book }) {
-  const { books, addBook, removeBook } = useReadingList();
-
-  const [coverUrl, setCoverUrl] = useState(null);
-  const [coverFailed, setCoverFailed] = useState(false);
-
-  const isSaved = books.some(
-    (savedBook) => savedBook.id === book.id
-  );
-
-  const available = Number(book.availableCopies) || 0;
-  const total = Number(book.totalCopies) || 0;
-  const initial = book.title?.charAt(0)?.toUpperCase() || 'B';
-
-  useEffect(() => {
-    let ignore = false;
-
-    const params = new URLSearchParams({
-      title: book.title || '',
-      author: book.author || '',
-      fields: 'cover_i',
-      limit: '1',
-    });
-
-    fetch(`https://openlibrary.org/search.json?${params}`)
-      .then((res) => {
-        if (!res.ok) throw new Error('Cover search failed');
-        return res.json();
-      })
-      .then((data) => {
-        const coverId = data.docs?.[0]?.cover_i;
-
-        if (!ignore && coverId) {
-          setCoverUrl(
-            `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`
-          );
-        }
-      })
-      .catch(() => {
-        if (!ignore) setCoverFailed(true);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [book.title, book.author]);
-
-  function handleReadingListClick() {
-    if (isSaved) {
-      removeBook(book.id);
-    } else {
-      addBook(book);
-    }
-  }
+  const { readingList, dispatch } = useContext(ReadingListContext);
+  const isAdded = readingList.some((b) => b.id === book.id);
 
   return (
-    <article className="book-card">
-      <Link
-        to={`/books/${book.id}`}
-        className="book-card-details"
-        aria-label={`View details for ${book.title}`}
-      >
-        <div className="book-cover">
-          {coverUrl && !coverFailed ? (
-            <img
-              src={coverUrl}
-              alt={`Cover of ${book.title}`}
-              className="book-cover-image"
-              onError={() => setCoverFailed(true)}
-            />
-          ) : (
-            <>
-              <span>{initial}</span>
-              <small>LIBRARY COLLECTION</small>
-            </>
-          )}
-        </div>
-
-        <div className="book-card-content">
-          <span className="book-genre">
-            {book.genre?.name ?? 'General'}
-          </span>
-
-          <h3>{book.title}</h3>
-
-          <p className="book-author">
-            By {book.author}
-          </p>
-
-          <div className="book-availability">
-            <span
-              className={`availability-dot ${
-                available > 0 ? 'available' : 'unavailable'
-              }`}
-            />
-            <span>
-              {available} of {total} copies available
-            </span>
-          </div>
-
-          <span className="book-details-link">
-            View book details →
-          </span>
-        </div>
-      </Link>
-
+    <div className="book-card">
+      <div>
+        <h3 className="book-title">{book.title}</h3>
+        <p className="book-author"><strong>Author:</strong> {book.author}</p>
+        <p className="book-genre"><strong>Genre:</strong> {book.genre?.name || 'Unknown'}</p>
+      </div>
+      
       <div className="book-card-actions">
-        <button
-          type="button"
-          className={`reading-list-button ${
-            isSaved ? 'saved' : ''
-          }`}
-          onClick={handleReadingListClick}
-          aria-pressed={isSaved}
+        <Link to={`/books/${book.id}`} className="view-link">
+          View Details
+        </Link>
+        <button 
+          onClick={() => dispatch({ type: 'ADD_BOOK', payload: book })}
+          disabled={isAdded}
+          className={`add-btn ${isAdded ? 'disabled' : ''}`}
         >
-          {isSaved ? '✓ Saved to reading list' : '+ Add to reading list'}
+          {isAdded ? 'Added ✓' : 'Add to List'}
         </button>
       </div>
-    </article>
+    </div>
   );
 }
