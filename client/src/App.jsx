@@ -10,6 +10,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 import MyRequestsPage from './pages/MyRequestsPage.jsx';
 import LibrarianRequestsPage from './pages/LibrarianRequestsPage.jsx';
+import ManageBooksPage from './pages/ManageBooksPage.jsx';
 
 export default function App() {
   return (
@@ -29,10 +30,32 @@ export default function App() {
             </ProtectedRoute>
           }
         />
-        <Route path="/my-requests" element={<ProtectedRoute><MyRequestsPage /></ProtectedRoute>} />
-        <Route path="/librarian" element={<ProtectedRoute><LibrarianRequestsPage /></ProtectedRoute>} />
+        <Route
+          path="/my-requests"
+          element={
+            <ProtectedRoute>
+              <MyRequestsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/librarian"
+          element={
+            <ProtectedRoute role="LIBRARIAN">
+              <LibrarianRequestsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/librarian/books"
+          element={
+            <ProtectedRoute role="LIBRARIAN">
+              <ManageBooksPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/books" element={<Navigate to="/" replace />} />
-        <Route path="*" element={<Navigate to="/" replace />} />  
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </ReadingListProvider>
   );

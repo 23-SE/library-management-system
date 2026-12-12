@@ -27,8 +27,8 @@ export class BorrowRequestsService {
   constructor(private prisma: PrismaService) {}
 
   async create(userId: number, dto: CreateBorrowRequestDto) {
-    const book = await this.prisma.book.findUnique({
-      where: { id: dto.bookId },
+    const book = await this.prisma.book.findFirst({
+      where: { id: dto.bookId, isActive: true },
     });
     if (!book) throw new NotFoundException('Book not found');
 
@@ -80,7 +80,7 @@ export class BorrowRequestsService {
       if (status === 'APPROVED') {
         if (!req.bookId) throw new BadRequestException('Book no longer exists');
         const { count } = await tx.book.updateMany({
-          where: { id: req.bookId, availableCopies: { gt: 0 } },
+          where: { id: req.bookId, isActive: true, availableCopies: { gt: 0 } },
           data: { availableCopies: { decrement: 1 } },
         });
         if (count === 0) throw new ConflictException('No copies available');

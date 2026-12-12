@@ -3,14 +3,20 @@
 Each member's entry. Links point to merged pull requests.
 
 ## Alex
-- What I built: borrow request tracking and the complete book API from my week 1 to 5 work, which became the base project; Jest ESM configuration and mocked-provider unit specs; deployment (Supabase database, Render API, Vercel client); repo setup, branch rules, DEPLOYMENT.md
-- Pull requests / commits: 
-1. [Base project import (api and client)](https://github.com/23-SE/library-management-system/pull/1)
-  2. [Render config, CORS, dotenv](https://github.com/23-SE/library-management-system/pull/2)
-3. [docs](https://github.com/23-SE/library-management-system/pull/3)
-4. [Jest ESM fix and e2e suite](https://github.com/23-SE/library-management-system/pull/6)
+- What I built: borrow request tracking and the complete book API from my week 1 to 5 work, which became the base project; Jest ESM configuration, mocked-provider unit specs and e2e suites (books role checks, borrow flow); borrow request screens (request button, My Requests, librarian page); the librarian book manager with soft delete and server-side cover resolution; catalogue pagination, button and sort styling, and the password visibility toggle; deployment (Supabase database, Render API, Vercel client), repo setup, branch rules, DEPLOYMENT.md and README; production debugging after the integration merge
+- Pull requests and commits:
+  0. [Base project import (api and client), direct commit](https://github.com/23-SE/library-management-system/commit/edc8041)
+  1. [#1 Base project import (api and client)](https://github.com/23-SE/library-management-system/pull/1)
+  2. [Fix Prisma command in the Render build](https://github.com/23-SE/library-management-system/pull/2)
+  3. [#3 Deployment and contributions docs](https://github.com/23-SE/library-management-system/pull/3)
+  4. [#6 Jest ESM fix and e2e suite](https://github.com/23-SE/library-management-system/pull/6)
+  5. [#17 Remove dead AuthProvider](https://github.com/23-SE/library-management-system/pull/17)
+  6. [#18 Read books from the paginated response](https://github.com/23-SE/library-management-system/pull/18)
+  7. [#22 Borrow request UI and borrow flow e2e test](https://github.com/23-SE/library-management-system/pull/22)
+  8. [#23 Action buttons, sort control and covers](https://github.com/23-SE/library-management-system/pull/23)
+  9. [#24 Librarian book manager, soft delete, covers resolved on write](https://github.com/23-SE/library-management-system/pull/24)
 
-- What I would improve: more e2e coverage; I merged two deployment PRs without a review because no teammate was available, and Kelly reviewed them afterwards
+- What I would improve: more e2e coverage, for example a test that archived books cannot be requested. I merged #2, #16, #17, #18, #22 and #24 without an approving review because no teammate was available. The first four were fixes, #22 was the borrow request feature, and #24 was about ibrarian book management, soft delete, covers resolved on write.
 
 ## Grace
   - **What I built:**

@@ -1,5 +1,5 @@
-import { Type } from 'class-transformer';
-import { IsNotEmpty, IsString, IsInt, IsOptional, Min, MaxLength } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import { IsInt, IsNotEmpty, IsOptional, IsString, IsUrl, Matches, Min } from 'class-validator';
 
 export class CreateBookDto {
   @IsNotEmpty()
@@ -10,24 +10,24 @@ export class CreateBookDto {
   @IsString()
   author: string;
 
-  @IsString()
-  @IsNotEmpty()
+  // strip hyphens and spaces, then require 10 or 13 digits
+  @Transform(({ value }) => (typeof value === 'string' ? value.replace(/[-\s]/g, '') : value))
+  @Matches(/^\d{10}(\d{3})?$/, { message: 'isbn must be 10 or 13 digits' })
   isbn: string;
-  
+
+  @IsOptional()
+  @Transform(({ value }) => (value === '' ? undefined : value))
+  @IsUrl()
+  coverUrl?: string;
+
   @IsInt()
   @Min(1)
   @IsOptional()
   @Type(() => Number)
   totalCopies?: number;
 
-// including this blocks brings about a real bug. Rule: a client should never set a value the server can derive. Deleting it from the DTO and setting it in the service layer...
-// The service layer will set availableCopies to totalCopies when creating a new book.
-//   @IsInt()
-//   @Min(1)
-//   @IsOptional()
-//   availableCopies?: number;
-
   @IsInt()
   @Min(1)
+  @Type(() => Number)
   genreId: number;
 }

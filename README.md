@@ -11,19 +11,73 @@ A full-stack library app: browse and search books, keep a reading list, request 
 React (Vite), NestJS, TypeScript, PostgreSQL (Supabase), Prisma, JWT auth, Jest and Supertest, Render, Vercel
 
 ## Features
-- Catalog browsing with live search and genre filter
-- Reading list with a count in the navbar
-- Registration and login with JWT, role-based access (patron, librarian)
-- Borrow requests with fine calculation, and librarian admin routes
+- Catalog browsing with live search, genre filter, sorting, and pagination
+- Reading list with a live count in the navbar
+- Registration and login with JWT (including password visibility toggle) and role-based access (patron, librarian)
+- Borrow requests with fine calculation and a librarian dashboard to approve, reject, lend, and return (`/librarian`)
+- Librarian book manager (`/librarian/books`): create, edit, and remove books. Removal is a soft delete, so request history is kept
+- Covers load by ISBN from Open Library, with an optional per-book cover URL and a letter tile fallback
 - Space booking with conflict detection
 - Book reviews and star ratings (advanced feature)
 
 ## Screenshots
+
+<details open>
+<summary><strong>Catalog</strong></summary>
+
 ![Catalog](docs/screenshots/catalog.png)
+
+</details>
+
+<details>
+<summary><strong>Book detail with reviews</strong></summary>
+
 ![Book detail with reviews](docs/screenshots/book-detail.png)
+
+</details>
+
+<details>
+<summary><strong>Reading list</strong></summary>
+
 ![Reading list](docs/screenshots/reading-list.png)
+
+</details>
+
+<details>
+<summary><strong>Space booking</strong></summary>
+
 ![Space booking](docs/screenshots/space-booking.png)
+
+</details>
+
+<details>
+<summary><strong>Requests</strong></summary>
+
+![Requests](docs/screenshots/requests.png)
+
+</details>
+
+<details>
+<summary><strong>Requests Management</strong></summary>
+
+![Requests Management](docs/screenshots/manage-requests.png)
+
+</details>
+
+<details>
+<summary><strong>Manage Books</strong></summary>
+
+![Manage Books](docs/screenshots/manage-books.png)
+
+</details>
+
+<details>
+<summary><strong>Login</strong></summary>
+
 ![Login](docs/screenshots/login.png)
+
+</details>
+
 
 ## Setup
 1. Clone the repository.
@@ -45,23 +99,27 @@ API (`api/.env`): `DATABASE_URL` (pooled connection), `DIRECT_URL` (direct conne
 Client (`client/.env`): `VITE_API_URL` (the API address).
 
 ## Known Limitations
-- new Date().toISOString() gives the UTC date, so the "past date" check can be off by a day near midnight in other time zones.
+- `new Date().toISOString()` gives the UTC date, so the "past date" check can be off by a day near midnight in other time zones.
 - Times compare as strings, which only works for zero-padded HH:MM.
 - Free hosting: the API sleeps when idle, so the first request can take about a minute.
-- Book covers are looked up by title from Open Library at runtime. If it is slow or unreachable, a letter tile is shown instead.
-- The catalog loads up to 50 books and has no page controls yet.
 - `npm audit` reports vulnerabilities that were not upgraded before submission, to avoid breaking changes.
 - E2E tests need a local Postgres (see Tests).
-- Borrow requests with fine calculation and librarian-only admin routes (API, covered by unit and e2e tests)
 - The book detail page shows a letter tile instead of a cover.
+- Covers come from Open Library by ISBN. A missing cover or an unreachable service falls back to a letter tile.
+- Emptying the cover URL field while editing a book does not clear an existing cover.
 
 ## API notes
 - Protected routes expect `Authorization: Bearer <token>` from `POST /auth/login`.
-- `GET /books` returns `{ data, total, page, limit }`. The client requests up to 50 books per call.
+- `GET /books` returns `{ data, total, page, limit }` for active (`isActive: true`) books. The catalog requests 8 books per page and the librarian book manager requests 10.
 - `GET /genres` returns a plain array.
-- Librarian-only routes return 403 for patrons and 401 without a token.
+- Librarian-only routes (`POST /books`, `PATCH /books/:id`, `DELETE /books/:id`, and request status updates) return 403 for patrons and 401 without a token.
+- `DELETE /books/:id` marks the book inactive instead of deleting it.
+- `POST /borrow-requests`, `PATCH /borrow-requests/:id/status`, and `POST /bookings` return `409` on business-rule conflicts (duplicate active borrow request, zero available copies on approval, concurrent status change, or overlapping space booking).
 
 ## Schema Decisions
+### Why Books Are Soft Deleted
+
+`Book` has `isActive Boolean @default(true)`, and `DELETE /books/:id` sets it to false instead of removing the row. A hard delete would null `BorrowRequest.bookId` (`SetNull`), so history would no longer say which book was borrowed, and the `Review` cascade would delete the book's reviews. Soft delete hides the book from the catalogue and blocks new requests while keeping both. The trade-off is that every catalogue query must filter on `isActive`.
 
 ### Why `Book` References `Genre` Rather Than Embedding It
 
