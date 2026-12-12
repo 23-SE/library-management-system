@@ -1,25 +1,54 @@
-import { useState } from 'react';
+
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
 
-export function coverFor(book) {
-  if (book.coverUrl) return book.coverUrl;
-  if (book.isbn) {
-    const cleanIsbn = book.isbn.replace(/[^0-9X]/gi, '');
-    return `https://covers.openlibrary.org/b/isbn/${encodeURIComponent(cleanIsbn)}-M.jpg?default=false`;
-  }
-  return null;
-}
-
 export default function BookCard({ book }) {
   const { books, addBook, removeBook } = useReadingList();
+
+  const [coverUrl, setCoverUrl] = useState(null);
   const [coverFailed, setCoverFailed] = useState(false);
 
-  const coverUrl = coverFor(book);
-  const isSaved = books.some((savedBook) => savedBook.id === book.id);
+  const isSaved = books.some(
+    (savedBook) => savedBook.id === book.id
+  );
+
   const available = Number(book.availableCopies) || 0;
   const total = Number(book.totalCopies) || 0;
   const initial = book.title?.charAt(0)?.toUpperCase() || 'B';
+
+  useEffect(() => {
+    let ignore = false;
+
+    const params = new URLSearchParams({
+      title: book.title || '',
+      author: book.author || '',
+      fields: 'cover_i',
+      limit: '1',
+    });
+
+    fetch(`https://openlibrary.org/search.json?${params}`)
+      .then((res) => {
+        if (!res.ok) throw new Error('Cover search failed');
+        return res.json();
+      })
+      .then((data) => {
+        const coverId = data.docs?.[0]?.cover_i;
+
+        if (!ignore && coverId) {
+          setCoverUrl(
+            `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`
+          );
+        }
+      })
+      .catch(() => {
+        if (!ignore) setCoverFailed(true);
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [book.title, book.author]);
 
   function handleReadingListClick() {
     if (isSaved) {
@@ -42,11 +71,6 @@ export default function BookCard({ book }) {
               src={coverUrl}
               alt={`Cover of ${book.title}`}
               className="book-cover-image"
-              onLoad={(e) => {
-                if (e.currentTarget.naturalWidth <= 1) {
-                  setCoverFailed(true);
-                }
-              }}
               onError={() => setCoverFailed(true)}
             />
           ) : (
@@ -88,7 +112,9 @@ export default function BookCard({ book }) {
       <div className="book-card-actions">
         <button
           type="button"
-          className={`reading-list-button ${isSaved ? 'saved' : ''}`}
+          className={`reading-list-button ${
+            isSaved ? 'saved' : ''
+          }`}
           onClick={handleReadingListClick}
           aria-pressed={isSaved}
         >
