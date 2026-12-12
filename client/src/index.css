@@ -1295,8 +1295,12 @@ main {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: inherit;
+}
+.book-cover:has(.book-cover-image)::before,
+.book-cover:has(.book-cover-image)::after {
+  display: none;
 }
 
 /* Book reviews and ratings */
