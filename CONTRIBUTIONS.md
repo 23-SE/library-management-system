@@ -14,6 +14,7 @@ Each member's entry. Links point to merged pull requests.
   6. [#18 Read books from the paginated response](https://github.com/23-SE/library-management-system/pull/18)
   7. [#22 Borrow request UI and borrow flow e2e test](https://github.com/23-SE/library-management-system/pull/22)
   8. [#23 Action buttons, sort control and covers](https://github.com/23-SE/library-management-system/pull/23)
+  9. [#24 Librarian book manager, soft delete, covers resolved on write](https://github.com/23-SE/library-management-system/pull/24)
 
 - What I would improve: more e2e coverage, for example a test that archived books cannot be requested. I merged #2, #16, #17, #18 and #22 without an approving review because no teammate was available. The first four were fixes, and #22 was the borrow request feature.
 
