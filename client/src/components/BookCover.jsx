@@ -11,7 +11,8 @@ function coverFor(book) {
 
 export default function BookCover({ book, className = 'book-cover' }) {
   const url = coverFor(book);
-  const [failed, setFailed] = useState(false);
+  const [failedUrl, setFailedUrl] = useState(null);
+  const failed = failedUrl === url;
   const initial = book.title?.charAt(0)?.toUpperCase() || 'B';
 
   return (
@@ -24,9 +25,9 @@ export default function BookCover({ book, className = 'book-cover' }) {
           loading="lazy"
           onLoad={(e) => {
             // some covers return a 1px placeholder
-            if (e.currentTarget.naturalWidth <= 1) setFailed(true);
+            if (e.currentTarget.naturalWidth <= 1) setFailedUrl(url);
           }}
-          onError={() => setFailed(true)}
+          onError={() => setFailedUrl(url)}
         />
       ) : (
         <>
