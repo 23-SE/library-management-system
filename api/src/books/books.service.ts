@@ -173,7 +173,7 @@ export class BooksService {
       where: {
         bookId: id,
         status: {
-          in: [BorrowStatus.REQUESTED, BorrowStatus.APPROVED, BorrowStatus.BORROWED],
+          in: [BorrowStatus.REQUESTED, BorrowStatus.APPROVED, BorrowStatus.BORROWED, BorrowStatus.OVERDUE],
         },
       },
     });
