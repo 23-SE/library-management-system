@@ -21,14 +21,63 @@ React (Vite), NestJS, TypeScript, PostgreSQL (Supabase), Prisma, JWT auth, Jest 
 - Book reviews and star ratings (advanced feature)
 
 ## Screenshots
+
+<details open>
+<summary><strong>Catalog</strong></summary>
+
 ![Catalog](docs/screenshots/catalog.png)
+
+</details>
+
+<details>
+<summary><strong>Book detail with reviews</strong></summary>
+
 ![Book detail with reviews](docs/screenshots/book-detail.png)
+
+</details>
+
+<details>
+<summary><strong>Reading list</strong></summary>
+
 ![Reading list](docs/screenshots/reading-list.png)
+
+</details>
+
+<details>
+<summary><strong>Space booking</strong></summary>
+
 ![Space booking](docs/screenshots/space-booking.png)
-![Login](docs/screenshots/login.png)
-![Manage Books](docs/screenshots/manage-books.png)
+
+</details>
+
+<details>
+<summary><strong>Requests</strong></summary>
+
 ![Requests](docs/screenshots/requests.png)
+
+</details>
+
+<details>
+<summary><strong>Requests Management</strong></summary>
+
 ![Requests Management](docs/screenshots/manage-requests.png)
+
+</details>
+
+<details>
+<summary><strong>Manage Books</strong></summary>
+
+![Manage Books](docs/screenshots/manage-books.png)
+
+</details>
+
+<details>
+<summary><strong>Login</strong></summary>
+
+![Login](docs/screenshots/login.png)
+
+</details>
+
 
 ## Setup
 1. Clone the repository.
