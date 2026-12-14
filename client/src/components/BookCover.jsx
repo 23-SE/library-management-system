@@ -1,48 +1,40 @@
 import { useState } from "react";
 
-export default function BookCover({ book, style }) {
-  const [hasError, setHasError] = useState(false);
-
-  let src = book.coverUrl;
-  if (!src && book.isbn) {
-    src = `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`;
+// cover from the API, then the ISBN URL, then a letter tile
+function coverFor(book) {
+  if (book.coverUrl) return book.coverUrl;
+  if (book.isbn) {
+    return `https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg?default=false`;
   }
+  return null;
+}
 
-  // If no source or an error occurred, render the letter tile
-  if (!src || hasError) {
-    return (
-      <div
-        style={{
-          width: "100%",
-          height: "200px",
-          backgroundColor: "#e0e0e0",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "3rem",
-          fontWeight: "bold",
-          color: "#555",
-          borderRadius: "8px",
-          ...style,
-        }}
-      >
-        {book.title ? book.title.charAt(0).toUpperCase() : "?"}
-      </div>
-    );
-  }
+export default function BookCover({ book, className = "book-cover" }) {
+  const url = coverFor(book);
+  const [failedUrl, setFailedUrl] = useState(null);
+  const failed = failedUrl === url;
+  const initial = book.title?.charAt(0)?.toUpperCase() || "B";
 
   return (
-    <img
-      src={src}
-      alt={`Cover for ${book.title}`}
-      onError={() => setHasError(true)}
-      style={{
-        width: "100%",
-        height: "200px",
-        objectFit: "cover",
-        borderRadius: "8px",
-        ...style,
-      }}
-    />
+    <div className={className}>
+      {url && !failed ? (
+        <img
+          src={url}
+          alt={`Cover of ${book.title}`}
+          className="book-cover-image"
+          loading="lazy"
+          onLoad={(e) => {
+            // some covers return a 1px placeholder
+            if (e.currentTarget.naturalWidth <= 1) setFailedUrl(url);
+          }}
+          onError={() => setFailedUrl(url)}
+        />
+      ) : (
+        <>
+          <span>{initial}</span>
+          <small>LIBRARY COLLECTION</small>
+        </>
+      )}
+    </div>
   );
 }

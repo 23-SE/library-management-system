@@ -1,10 +1,24 @@
-import { Link } from "react-router-dom";
-import { useReadingList } from "../context/ReadingListContext"; // <-- CHANGED to useReadingList
-import BookCover from "./BookCover";
+import { Link } from 'react-router-dom';
+import { useReadingList } from '../context/ReadingListContext.jsx';
+import BookCover from './BookCover.jsx';
 
 export default function BookCard({ book }) {
-  const { readingList, dispatch } = useReadingList(); // <-- CHANGED to useReadingList
-  const isAdded = readingList.some((b) => b.id === book.id);
+  const { books, addBook, removeBook } = useReadingList();
+
+  const isSaved = books.some(
+    (savedBook) => savedBook.id === book.id
+  );
+
+  const available = Number(book.availableCopies) || 0;
+  const total = Number(book.totalCopies) || 0;
+
+  function handleReadingListClick() {
+    if (isSaved) {
+      removeBook(book.id);
+    } else {
+      addBook(book);
+    }
+  }
 
   return (
     <div
@@ -41,14 +55,14 @@ export default function BookCard({ book }) {
           View Details
         </Link>
         <button
-          onClick={() => dispatch({ type: "ADD_BOOK", payload: book })}
-          disabled={isAdded}
+          onClick={handleReadingListClick}
+          disabled={isSaved}
           style={{
-            cursor: isAdded ? "not-allowed" : "pointer",
+            cursor: isSaved ? "not-allowed" : "pointer",
             padding: "0.4rem 0.8rem",
           }}
         >
-          {isAdded ? "Added ✓" : "Add to List"}
+          {isSaved ? "Added ✓" : "Add to List"}
         </button>
       </div>
     </div>
