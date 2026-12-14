@@ -45,19 +45,20 @@ export default function ReadingListPage() {
               </p>
             </div>
 
-            <SortToggle
-              value={sortMode}
-              onChange={setSortMode}
-              label="Sort books by"
-            />
-
-            <button
-              type="button"
-              className="clear-list-button"
-              onClick={clearList}
-            >
-              Clear reading list
-            </button>
+            <div className="reading-list-actions">
+              <SortToggle
+                value={sortMode}
+                onChange={setSortMode}
+                label="Sort books by"
+              />
+              <button
+                type="button"
+                className="clear-list-button"
+                onClick={clearList}
+              >
+                Clear reading list
+              </button>
+            </div>
           </div>
 
           <div className="book-grid">
