@@ -1,18 +1,17 @@
-import { Link } from 'react-router-dom';
-import { useReadingList } from '../context/ReadingListContext.jsx';
-import BookCover from './BookCover.jsx';
+import { Link } from "react-router-dom";
+import { useReadingList } from "../context/ReadingListContext.jsx";
+import BookCover from "./BookCover.jsx";
 
 export default function BookCard({ book }) {
   const { books, addBook, removeBook } = useReadingList();
 
-  const isSaved = books.some(
-    (savedBook) => savedBook.id === book.id
-  );
+  const isSaved = books.some((savedBook) => savedBook.id === book.id);
 
   const available = Number(book.availableCopies) || 0;
   const total = Number(book.totalCopies) || 0;
 
-  function handleReadingListClick() {
+  function handleReadingListClick(e) {
+    e.preventDefault(); // Prevents the card's link from triggering
     if (isSaved) {
       removeBook(book.id);
     } else {
@@ -21,50 +20,40 @@ export default function BookCard({ book }) {
   }
 
   return (
-    <div
-      className="book-card"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        border: "1px solid #ccc",
-        padding: "1rem",
-        borderRadius: "8px",
-        background: "white",
-      }}
-    >
-      <div>
-        <BookCover book={book} />
-        <h3 style={{ marginTop: "10px", marginBottom: "5px" }}>{book.title}</h3>
-        <p style={{ margin: "0 0 5px 0", color: "#555" }}>
-          <strong>Author:</strong> {book.author}
-        </p>
+    <Link to={`/books/${book.id}`} className="book-card">
+      <BookCover book={book} />
+
+      <div className="book-card-content">
+        <span className="book-genre">{book.genre?.name ?? "General"}</span>
+
+        <h3>{book.title}</h3>
+
+        <p className="book-author">By {book.author}</p>
+
+        <div className="book-availability">
+          <span
+            className={`availability-dot ${
+              available > 0 ? "available" : "unavailable"
+            }`}
+          />
+          <span>
+            {available} of {total} copies available
+          </span>
+        </div>
+
+        <span className="book-details-link">View book details →</span>
       </div>
-      <div
-        style={{
-          display: "flex",
-          gap: "10px",
-          marginTop: "15px",
-          alignItems: "center",
-        }}
-      >
-        <Link
-          to={`/books/${book.id}`}
-          style={{ color: "blue", textDecoration: "underline" }}
-        >
-          View Details
-        </Link>
+
+      <div className="book-card-actions">
         <button
+          type="button"
+          className={`reading-list-button ${isSaved ? "saved" : ""}`}
           onClick={handleReadingListClick}
-          disabled={isSaved}
-          style={{
-            cursor: isSaved ? "not-allowed" : "pointer",
-            padding: "0.4rem 0.8rem",
-          }}
+          aria-pressed={isSaved}
         >
-          {isSaved ? "Added ✓" : "Add to List"}
+          {isSaved ? "Saved" : "Add to reading list"}
         </button>
       </div>
-    </div>
+    </Link>
   );
 }
