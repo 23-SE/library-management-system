@@ -19,7 +19,7 @@ export default function SpaceBookingPage() {
 
   // Fixed: Put on one line to remove formatting warnings
   const maxDate = new Date(
-    Date.now() + 365 * 24 * 60 * 60 * 1000,
+    new Date().setFullYear(new Date().getFullYear() + 1),
   ).toLocaleDateString("en-CA");
 
   // Fixed: Moved fetch logic inside useEffect to satisfy strict linters
