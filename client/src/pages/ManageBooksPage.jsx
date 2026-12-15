@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const API = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 const PAGE_SIZE = 10;
@@ -26,18 +26,34 @@ export default function ManageBooksPage() {
   const [form, setForm] = useState(empty);
   const [editingId, setEditingId] = useState(null);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState(0);
+  const [sortBy, setSortBy] = useState('title');
+  const timerRef = useRef(null);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  async function load(targetPage = page) {
+  function flash(message) {
+    setNotice(message);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => setNotice(''), 4000);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function load(targetPage = page, targetSort = sortBy) {
     setLoading(true);
     try {
       const [b, g] = await Promise.all([
-        request(`/books?page=${targetPage}&limit=${PAGE_SIZE}`),
+        request(`/books?page=${targetPage}&limit=${PAGE_SIZE}&sortBy=${encodeURIComponent(targetSort)}`),
         request('/genres'),
       ]);
       const list = Array.isArray(b) ? b : b.data ?? [];
@@ -50,16 +66,22 @@ export default function ManageBooksPage() {
   }
 
   useEffect(() => {
-    load(page).catch((err) => setError(err.message));
-  }, [page]);
+    load(page, sortBy).catch((err) => setError(err.message));
+  }, [page, sortBy]);
 
   function handleChange(e) {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
+  function handleSortChange(e) {
+    setSortBy(e.target.value);
+    setPage(1);
+  }
+
   function startEdit(book) {
     setEditingId(book.id);
+    setError('');
     setForm({
       title: book.title,
       author: book.author,
@@ -80,18 +102,21 @@ export default function ManageBooksPage() {
     e.preventDefault();
     setSaving(true);
     setError('');
+    setNotice('');
     const payload = {
       ...form,
       totalCopies: Number(form.totalCopies),
       genreId: Number(form.genreId),
     };
+    const wasEditing = Boolean(editingId);
     try {
       await request(editingId ? `/books/${editingId}` : '/books', {
         method: editingId ? 'PATCH' : 'POST',
         body: JSON.stringify(payload),
       });
       reset();
-      await load(page);
+      await load(page, sortBy);
+      flash(wasEditing ? `Saved changes to "${payload.title}".` : `Added "${payload.title}".`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -101,14 +126,19 @@ export default function ManageBooksPage() {
 
   async function handleDelete(book) {
     if (!window.confirm(`Remove "${book.title}" from the catalogue?`)) return;
+    setDeletingId(book.id);
     setError('');
+    setNotice('');
     try {
       await request(`/books/${book.id}`, { method: 'DELETE' });
       const nextPage = books.length === 1 && page > 1 ? page - 1 : page;
       if (nextPage !== page) setPage(nextPage);
-      else await load(nextPage);
+      else await load(nextPage, sortBy);
+      flash(`Removed "${book.title}".`);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -120,6 +150,7 @@ export default function ManageBooksPage() {
       </div>
 
       {error && <p role="alert" className="error">{error}</p>}
+      {notice && <p role="status" className="success">{notice}</p>}
 
       <form className="manage-books-form" onSubmit={handleSubmit}>
         <h2>{editingId ? 'Edit book' : 'Add a book'}</h2>
@@ -174,6 +205,14 @@ export default function ManageBooksPage() {
       </form>
 
       <div className="manage-books-table-card">
+        <div className="manage-books-toolbar">
+          <span className="pagination-summary">{total} books in catalogue</span>
+          <select aria-label="Sort books" value={sortBy} onChange={handleSortChange}>
+            <option value="title">Sort by: Title (A to Z)</option>
+            <option value="author">Sort by: Author (A to Z)</option>
+          </select>
+        </div>
+
         {loading ? (
           <p>Loading books...</p>
         ) : books.length === 0 ? (
@@ -205,8 +244,13 @@ export default function ManageBooksPage() {
                           <button type="button" className="btn btn-secondary btn-sm" onClick={() => startEdit(book)}>
                             Edit
                           </button>
-                          <button type="button" className="btn btn-danger btn-sm" onClick={() => handleDelete(book)}>
-                            Remove
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm"
+                            disabled={deletingId === book.id}
+                            onClick={() => handleDelete(book)}
+                          >
+                            {deletingId === book.id ? 'Removing...' : 'Remove'}
                           </button>
                         </div>
                       </td>
