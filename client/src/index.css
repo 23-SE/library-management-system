@@ -1057,10 +1057,12 @@ main {
 
 .borrow-box { margin-top: 1rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
 .requests-page { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+.requests-toolbar { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
 .table-wrap { overflow-x: auto; }
 .requests-table { width: 100%; border-collapse: collapse; }
 .requests-table th, .requests-table td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; vertical-align: top; }
 .request-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.request-feedback { flex-basis: 100%; margin: .5rem 0 0; }
 .status { font-size: .8rem; font-weight: 600; padding: .15rem .5rem; border-radius: 999px; background: #eee; }
 .status-approved, .status-borrowed { background: #dbeafe; }
 .status-returned { background: #dcfce7; }
@@ -1142,6 +1144,14 @@ main {
   flex-wrap: wrap;
   gap: 15px;
   margin-bottom: 25px;
+}
+
+.reading-list-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 .reading-list-toolbar h2 {
@@ -1279,6 +1289,11 @@ main {
   .reading-list-toolbar {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .reading-list-actions {
+    align-self: flex-end;
+    max-width: 100%;
   }
 
   .auth-form,

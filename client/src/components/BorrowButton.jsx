@@ -41,7 +41,15 @@ export default function BorrowButton({ bookId, available }) {
       >
         {label}
       </button>
-      {message && <p className={state === 'done' ? 'success' : 'error'}>{message}</p>}
+      {message && (
+        <p
+          role={state === 'done' ? 'status' : 'alert'}
+          aria-live={state === 'done' ? 'polite' : 'assertive'}
+          className={state === 'done' ? 'success' : 'error'}
+        >
+          {message}
+        </p>
+      )}
       {state === 'done' && <Link to="/my-requests">View my requests</Link>}
     </div>
   );
