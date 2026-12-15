@@ -11,6 +11,7 @@ import SpaceBookingPage from './pages/SpaceBookingPage.jsx';
 import MyRequestsPage from './pages/MyRequestsPage.jsx';
 import LibrarianRequestsPage from './pages/LibrarianRequestsPage.jsx';
 import ManageBooksPage from './pages/ManageBooksPage.jsx';
+import LibrarianBookingsPage from './pages/LibrarianBookingsPage.jsx';
 
 export default function App() {
   return (
@@ -54,6 +55,14 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/librarian/bookings"
+          element={
+            <ProtectedRoute role="LIBRARIAN">
+              <LibrarianBookingsPage />
+            </ProtectedRoute>
+          }
+        />        
         <Route path="/books" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
