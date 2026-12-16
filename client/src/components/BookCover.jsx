@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 // cover from the API, then the ISBN URL, then a letter tile
 function coverFor(book) {
@@ -9,11 +9,11 @@ function coverFor(book) {
   return null;
 }
 
-export default function BookCover({ book, className = "book-cover" }) {
+export default function BookCover({ book, className = 'book-cover' }) {
   const url = coverFor(book);
   const [failedUrl, setFailedUrl] = useState(null);
   const failed = failedUrl === url;
-  const initial = book.title?.charAt(0)?.toUpperCase() || "B";
+  const initial = book.title?.charAt(0)?.toUpperCase() || 'B';
 
   return (
     <div className={className}>

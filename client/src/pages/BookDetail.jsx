@@ -139,25 +139,7 @@ export default function BookDetail() {
       </Link>
 
       <div className="detail-layout">
-        {/* Updated to use the new BookCover component */}
-        <div
-          className="detail-cover"
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
-          <div
-            style={{ width: "100%", maxWidth: "300px", marginBottom: "1rem" }}
-          >
-            <BookCover
-              book={book}
-              style={{ height: "400px", width: "100%", objectFit: "cover" }}
-            />
-          </div>
-          <small>LIBRARY COLLECTION</small>
-        </div>
+        <BookCover book={book} className="detail-cover" />
 
         <section className="book-detail">
           <span className="section-label">
