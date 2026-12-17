@@ -33,11 +33,11 @@ describe('Bookings (e2e)', () => {
     return res.body.access_token;
   }
 
-  async function createBooking(
+  function createBooking(
     token: string,
     startTime: string,
     endTime: string,
-  ) {
+  ){
     return request(server())
       .post('/bookings')
       .set('Authorization', `Bearer ${token}`)
@@ -116,6 +116,8 @@ describe('Bookings (e2e)', () => {
   });
 
   it('GET /bookings/mine returns only the caller\'s bookings', async () => {
+    await createBooking(patronToken, '12:00', '13:00').expect(201);
+    
     const otherBooking = await createBooking(
       otherPatronToken,
       '13:00',
