@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getMyRequests, formatDate } from '../api/borrow.js';
+import SortToggle from '../components/SortToggle.jsx';
+import { sortRequests } from '../utils/sorting.js';
 
 export default function MyRequestsPage() {
   const [requests, setRequests] = useState([]);
+  const [sortMode, setSortMode] = useState('title');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -14,13 +17,22 @@ export default function MyRequestsPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const sortedRequests = sortRequests(requests, sortMode);
+
   if (loading) return <main><p>Loading your requests...</p></main>;
 
   return (
     <main className="requests-page">
-      <h1>My borrow requests</h1>
+      <div className="requests-toolbar">
+        <h1>My borrow requests</h1>
+        <SortToggle
+          value={sortMode}
+          onChange={setSortMode}
+          label="Sort requests by"
+        />
+      </div>
       {error && <p className="error">{error}</p>}
-      {!error && requests.length === 0 ? (
+      {!error && sortedRequests.length === 0 ? (
         <p>You have no requests yet. <Link to="/">Browse the catalogue</Link>.</p>
       ) : (
         <div className="table-wrap">
@@ -29,7 +41,7 @@ export default function MyRequestsPage() {
               <tr><th>Book</th><th>Status</th><th>Requested</th><th>Due</th><th>Returned</th><th>Fine</th></tr>
             </thead>
             <tbody>
-              {requests.map((r) => (
+              {sortedRequests.map((r) => (
                 <tr key={r.id}>
                   <td>
                     {r.bookId ? <Link to={`/books/${r.bookId}`}>{r.bookTitle}</Link> : r.bookTitle}

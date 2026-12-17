@@ -1,9 +1,14 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext.jsx';
 import BookCard from '../components/BookCard.jsx';
+import SortToggle from '../components/SortToggle.jsx';
+import { sortBooks } from '../utils/sorting.js';
 
 export default function ReadingListPage() {
   const { books, clearList } = useReadingList();
+  const [sortMode, setSortMode] = useState('title');
+  const sortedBooks = sortBooks(books, sortMode);
 
   return (
     <main className="reading-list-page">
@@ -40,17 +45,24 @@ export default function ReadingListPage() {
               </p>
             </div>
 
-            <button
-              type="button"
-              className="clear-list-button"
-              onClick={clearList}
-            >
-              Clear reading list
-            </button>
+            <div className="reading-list-actions">
+              <SortToggle
+                value={sortMode}
+                onChange={setSortMode}
+                label="Sort books by"
+              />
+              <button
+                type="button"
+                className="clear-list-button"
+                onClick={clearList}
+              >
+                Clear reading list
+              </button>
+            </div>
           </div>
 
           <div className="book-grid">
-            {books.map((book) => (
+            {sortedBooks.map((book) => (
               <BookCard key={book.id} book={book} />
             ))}
           </div>

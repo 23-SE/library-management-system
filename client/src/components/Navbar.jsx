@@ -44,6 +44,7 @@ export default function Navbar() {
             <>
               <NavLink to="/librarian" end className={linkClass}>Manage Requests</NavLink>
               <NavLink to="/librarian/books" className={linkClass}>Manage Books</NavLink>
+              <NavLink to="/librarian/bookings" className={linkClass}>Manage Bookings</NavLink>
             </>
           )}  
         </div>
