@@ -76,8 +76,8 @@ feature/book-reviews-Grace
   - Add automated tests for database operations and relationships.
   - Improve migration rollback and recovery procedures.
   - Optimise database queries and indexing as the application grows.
-  - 
-## Kelly
+ 
+    ## Kelly
 
 - **What I built:**
   - Integrated the Frontend (Library Catalog & Search) into the main team project.
@@ -106,7 +106,5 @@ feature/book-reviews-Grace
 - **What I would improve:**
   - Add automated unit and E2E tests specifically for the search and genre filter flows.
   - Implement backend sorting so the frontend doesn't have to handle sorting client-side.
-  - Enhance the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
-  - Add a caching mechanism for the catalog data to reduce redundant API requests when switching between genres.
   - Enhance the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
   - Add a caching mechanism for the catalog data to reduce redundant API requests when switching between genres.
