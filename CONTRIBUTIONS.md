@@ -77,7 +77,7 @@ feature/book-reviews-Grace
   - Improve migration rollback and recovery procedures.
   - Optimise database queries and indexing as the application grows.
 
-## Kelly
+
 
 - **What I built:**
   - Integrated the Frontend (Library Catalog & Search) into the main team project.
