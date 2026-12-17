@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
+const API = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
+
 export default function SpaceBookingPage() {
   const navigate = useNavigate();
 
@@ -17,7 +19,7 @@ export default function SpaceBookingPage() {
 
   const token = localStorage.getItem("token");
 
-  // Fixed: Put on one line to remove formatting warnings
+  const today = new Date().toLocaleDateString("en-CA");
   const maxDate = new Date(
     new Date().setFullYear(new Date().getFullYear() + 1),
   ).toLocaleDateString("en-CA");
@@ -28,7 +30,7 @@ export default function SpaceBookingPage() {
       if (!token) return;
       try {
         const res = await axios.get(
-          `${import.meta.env.VITE_API_URL}/bookings/mine`,
+          `${API}/bookings/mine`,
           { headers: { Authorization: `Bearer ${token}` } },
         );
         setBookings(res.data);
@@ -51,9 +53,16 @@ export default function SpaceBookingPage() {
     e.preventDefault();
     setStatus({ type: "", message: "" });
 
-    // 6-digit year check
-    const year = new Date(form.date).getFullYear();
-    if (year > new Date().getFullYear() + 1) {
+    if (form.date < today) {
+      setStatus({
+        type: "error",
+        message: "Date cannot be in the past.",
+      });
+      return;
+    }
+
+    const year = Number(form.date.slice(0, 4));
+    if (form.date > maxDate || year > new Date().getFullYear() + 1) {
       setStatus({
         type: "error",
         message: "Date cannot be more than 1 year in the future.",
@@ -72,10 +81,10 @@ export default function SpaceBookingPage() {
     setLoading(true);
     try {
       await axios.post(
-        `${import.meta.env.VITE_API_URL}/bookings`,
+        `${API}/bookings`,
         {
           spaceId: Number(form.spaceId),
-          date: new Date(form.date).toISOString(),
+          date: form.date,
           startTime: form.startTime,
           endTime: form.endTime,
         },
@@ -90,7 +99,7 @@ export default function SpaceBookingPage() {
 
       // Refresh the list after booking
       const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/bookings/mine`,
+        `${API}/bookings/mine`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
       setBookings(res.data);
@@ -162,6 +171,7 @@ export default function SpaceBookingPage() {
           value={form.date}
           onChange={handleChange}
           required
+          min={today}
           max={maxDate}
         />
 
