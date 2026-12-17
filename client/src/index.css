@@ -1465,3 +1465,36 @@ main {
   gap: 1rem;
   margin-bottom: 1rem;
 }
+
+
+/* --- Space Booking Styles --- */
+.booking-form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1rem; 
+  margin-bottom: 2rem; 
+}
+.booking-form label { 
+  font-weight: bold; 
+  color: #333; 
+}
+.booking-form input, 
+.booking-form select { 
+  padding: 0.5rem; 
+  border: 1px solid #ccc; 
+  border-radius: 4px; 
+  font-size: 1rem; 
+}
+.booking-form button { 
+  padding: 0.75rem; 
+  background: #087f83; 
+  color: white; 
+  border: none; 
+  border-radius: 4px; 
+  cursor: pointer; 
+  font-weight: bold; 
+}
+.booking-form button:disabled { 
+  background: #aaa; 
+  cursor: not-allowed; 
+}
