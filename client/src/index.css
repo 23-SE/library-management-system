@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap");
 
 * {
   box-sizing: border-box;
@@ -6,15 +6,21 @@
 
 /* Skeleton animation keyframes */
 @keyframes pulse {
-  0% { opacity: 1; }
-  50% { opacity: 0.5; }
-  100% { opacity: 1; }
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 body {
   margin: 0;
   min-width: 320px;
-  font-family: 'DM Sans', sans-serif;
+  font-family: "DM Sans", sans-serif;
   background: #f4f7f8;
   color: #243447;
 }
@@ -54,7 +60,7 @@ main {
 }
 
 .page-header::after {
-  content: 'BOOKS';
+  content: "BOOKS";
   position: absolute;
   right: 25px;
   bottom: -25px;
@@ -70,7 +76,7 @@ main {
   max-width: 650px;
   margin: 0 0 14px;
   color: white;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: clamp(32px, 5vw, 52px);
 }
 
@@ -113,7 +119,7 @@ main {
 .catalogue-heading h2 {
   margin: 8px 0;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 30px;
 }
 
@@ -141,7 +147,11 @@ main {
   line-height: 1;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
 }
 
 .btn:hover:not(:disabled) {
@@ -218,7 +228,9 @@ main {
   outline: none;
   background: #f9fbfb;
   color: #243447;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .catalogue-controls input {
@@ -304,7 +316,9 @@ main {
   border-radius: 15px;
   background: white;
   box-shadow: 0 5px 18px rgba(25, 55, 65, 0.045);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .book-card:hover {
@@ -333,7 +347,7 @@ main {
 }
 
 .book-cover::before {
-  content: '';
+  content: "";
   position: absolute;
   width: 110px;
   height: 140px;
@@ -344,7 +358,7 @@ main {
 
 .book-cover span {
   position: relative;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 65px;
   font-weight: 700;
 }
@@ -356,8 +370,6 @@ main {
   letter-spacing: 2px;
   color: #bce6df;
 }
-
-
 
 /* Book card content */
 
@@ -378,7 +390,7 @@ main {
 .book-card h3 {
   margin: 14px 0;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 21px;
   line-height: 1.4;
 }
@@ -440,10 +452,17 @@ main {
   background: linear-gradient(145deg, #173b4a, #087f83);
   color: white;
   box-shadow: 0 12px 28px rgba(16, 44, 58, 0.16);
+  overflow: hidden;
+}
+
+.detail-cover .book-cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .detail-cover span {
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 120px;
   font-weight: 700;
 }
@@ -465,7 +484,7 @@ main {
 .book-detail h1 {
   margin-top: 24px;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: clamp(30px, 4vw, 42px);
 }
 
@@ -604,7 +623,7 @@ main {
   align-items: center;
   gap: 10px;
   color: white;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 22px;
   font-weight: 700;
 }
@@ -703,7 +722,7 @@ main {
 .auth-card h1 {
   margin: 0 0 10px;
   color: #102c3a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 34px;
 }
 
@@ -731,7 +750,9 @@ main {
   color: #102c3a;
   font-family: inherit;
   font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .auth-form input:focus {
@@ -751,7 +772,9 @@ main {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 
 .auth-form button:hover {
@@ -852,7 +875,7 @@ main {
 .manage-books-header h1 {
   margin: 8px 0 0;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 32px;
 }
 
@@ -869,7 +892,7 @@ main {
 .manage-books-form h2 {
   margin: 0 0 18px;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 22px;
 }
 
@@ -898,7 +921,9 @@ main {
   outline: none;
   background: #f9fbfb;
   color: #243447;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .manage-books-grid input:focus,
@@ -945,7 +970,9 @@ main {
 .navbar-link {
   padding: 9px 12px;
   border-radius: 8px;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .navbar-links .navbar-link.active {
@@ -1040,7 +1067,9 @@ main {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .reading-list-button:hover,
@@ -1055,6 +1084,57 @@ main {
   outline-offset: 3px;
 }
 
+feat/book-cover-component
+.borrow-box {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.requests-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.requests-table th,
+.requests-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+  vertical-align: top;
+}
+.request-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #eee;
+}
+.status-approved,
+.status-borrowed {
+  background: #dbeafe;
+}
+.status-returned {
+  background: #dcfce7;
+}
+.status-overdue,
+.status-cancelled {
+  background: #fee2e2;
+}
+
 .borrow-box { margin-top: 1rem; display: flex; flex-direction: column; gap: .5rem; align-items: flex-start; }
 .requests-page { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
 .requests-toolbar { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
@@ -1067,6 +1147,7 @@ main {
 .status-approved, .status-borrowed { background: #dbeafe; }
 .status-returned { background: #dcfce7; }
 .status-overdue, .status-cancelled { background: #fee2e2; }
+main
 
 /* =========================================
    READING LIST PAGE
@@ -1083,7 +1164,7 @@ main {
 .reading-list-header h1 {
   margin: 12px 0;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: clamp(32px, 5vw, 44px);
 }
 
@@ -1109,7 +1190,7 @@ main {
 .reading-list-empty h2,
 .reading-list-toolbar h2 {
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
 }
 
 .reading-list-empty p,
@@ -1194,7 +1275,7 @@ main {
 .auth-form h2 {
   margin: 0 0 15px;
   color: #102c3a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
   font-size: 30px;
 }
 
@@ -1233,7 +1314,7 @@ main {
 .booking-form h2 {
   margin-top: 0;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
 }
 
 .booking-form label {
@@ -1332,7 +1413,7 @@ main {
 .reviews-section h2 {
   margin-top: 0;
   color: #173b4a;
-  font-family: 'Playfair Display', serif;
+  font-family: "Playfair Display", serif;
 }
 
 .review-summary {
