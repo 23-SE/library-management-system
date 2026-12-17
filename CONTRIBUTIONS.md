@@ -76,9 +76,8 @@ feature/book-reviews-Grace
   - Add automated tests for database operations and relationships.
   - Improve migration rollback and recovery procedures.
   - Optimise database queries and indexing as the application grows.
-
-## Kelly
-## Kelly
+ 
+    ## Kelly
 
 - **What I built:**
   - Integrated the Frontend (Library Catalog & Search) into the main team project.
@@ -88,14 +87,21 @@ feature/book-reviews-Grace
   - Created the `BookCard` component for rendering individual book details and availability.
   - Added responsive styling and applied the `@keyframes pulse` animation for the skeleton loading UI.
   - Resolved complex Git merge conflicts across `App.jsx`, `main.jsx`, and `index.css` to successfully integrate the frontend with the team's backend auth flow.
+  - Wired the "Book a Space" form to the backend API, handling auth tokens, conflict errors (409), and validation (PR #28).
+  - Created a reusable `BookCover` component with OpenLibrary API integration and letter-tile fallbacks for missing covers (PR #29).
 
 - **Pull requests / commits:**
-  - Branch: `feature/kelly-catalog`
-  - Pull request: [PR #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
-  - Key commits: 
+  - Branches: `feature/kelly-catalog`, `feat/wire-space-booking`, `feat/book-cover-component`
+  - Pull requests:
+    - [PR #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
+    - [PR #28: feat: wire space booking](https://github.com/23-SE/library-management-system/pull/28)
+    - [PR #29: feat: book cover component](https://github.com/23-SE/library-management-system/pull/29)
+  - Key commits:
     - `feat: integrate frontend catalog and search`
     - `fix: clean up main.jsx and App.jsx routing`
     - `fix: resolve merge conflicts and clean duplicate code`
+    - `feat: wire space booking form to backend API`
+    - `feat: create unified BookCover component with fallbacks`
 
 - **What I would improve:**
   - Add automated unit and E2E tests specifically for the search and genre filter flows.
