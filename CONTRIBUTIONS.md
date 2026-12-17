@@ -76,8 +76,8 @@ feature/book-reviews-Grace
   - Add automated tests for database operations and relationships.
   - Improve migration rollback and recovery procedures.
   - Optimise database queries and indexing as the application grows.
-
-
+  - 
+## Kelly
 
 - **What I built:**
   - Integrated the Frontend (Library Catalog & Search) into the main team project.
@@ -91,12 +91,12 @@ feature/book-reviews-Grace
   - Created a reusable `BookCover` component with OpenLibrary API integration and letter-tile fallbacks for missing covers (PR #29).
 
 - **Pull requests / commits:**
-  - Branch: `feature/kelly-catalog`, `feat/wire-space-booking`, `feat/book-cover-component`
-  - Pull requests: 
-    - [PR #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7) 
+  - Branches: `feature/kelly-catalog`, `feat/wire-space-booking`, `feat/book-cover-component`
+  - Pull requests:
+    - [PR #7: Feature/kelly catalog](https://github.com/23-SE/library-management-system/pull/7)
     - [PR #28: feat: wire space booking](https://github.com/23-SE/library-management-system/pull/28)
     - [PR #29: feat: book cover component](https://github.com/23-SE/library-management-system/pull/29)
-  - Key commits: 
+  - Key commits:
     - `feat: integrate frontend catalog and search`
     - `fix: clean up main.jsx and App.jsx routing`
     - `fix: resolve merge conflicts and clean duplicate code`
@@ -106,5 +106,7 @@ feature/book-reviews-Grace
 - **What I would improve:**
   - Add automated unit and E2E tests specifically for the search and genre filter flows.
   - Implement backend sorting so the frontend doesn't have to handle sorting client-side.
+  - Enhance the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
+  - Add a caching mechanism for the catalog data to reduce redundant API requests when switching between genres.
   - Enhance the skeleton loading UI by matching the exact dimensions of the `BookCard` to reduce layout shift.
   - Add a caching mechanism for the catalog data to reduce redundant API requests when switching between genres.
