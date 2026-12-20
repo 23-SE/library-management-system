@@ -99,12 +99,13 @@ API (`api/.env`): `DATABASE_URL` (pooled connection), `DIRECT_URL` (direct conne
 Client (`client/.env`): `VITE_API_URL` (the API address).
 
 ## Known Limitations
-- `new Date().toISOString()` gives the UTC date, so the "past date" check can be off by a day near midnight in other time zones.
-- Times compare as strings, which only works for zero-padded HH:MM.
-- Free hosting: the API sleeps when idle, so the first request can take about a minute.
+- No cancellation flow exists for borrow requests or study-space bookings.
+- The librarian bookings view (`/librarian/bookings`) is read-only.
+- The API uses `new Date().toISOString()` for UTC dates, so the "past date" check can be off by a day near midnight in other time zones.
+- Times compare as strings, which only works for zero-padded `HH:MM`.
+- Free hosting: the Render API sleeps when idle, so the first request can take about a minute.
 - `npm audit` reports vulnerabilities that were not upgraded before submission, to avoid breaking changes.
-- E2E tests need a local Postgres (see Tests).
-- The book detail page shows a letter tile instead of a cover.
+- E2E tests need a local Postgres instance (see Tests).
 - Covers come from Open Library by ISBN. A missing cover or an unreachable service falls back to a letter tile.
 - Emptying the cover URL field while editing a book does not clear an existing cover.
 

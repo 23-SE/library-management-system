@@ -8,6 +8,7 @@
 - Environment variables: DATABASE_URL, DIRECT_URL, JWT_SECRET, FRONTEND_URL
 - Live URL: https://library-api-szrj.onrender.com
 - Migrations run automatically on every deploy. The seed is not run in production.
+- **Cold starts (free tier):** Render spins down the API after periods of inactivity. The first request after idle time can take roughly 30 to 60 seconds while the container wakes up. Mitigation options are upgrading to a paid Render instance or configuring an external warm-up ping.
 
 ## Client (Vercel)
 - Vercel project `library-system`, root directory `client`, connected to GitHub. A merge to `main` deploys production, and each pull request gets a preview deployment
@@ -17,7 +18,7 @@
 - Preview deployments cannot call the API, because CORS allows only the production address in `FRONTEND_URL`. Test API features on production or locally
 - Manual fallback: `cd client && vercel --prod` from a clean checkout of `main`
 - Each release gets a smoke test in a private window. Rollback: `vercel alias set <previous-deployment-url> library-management-system-capstone.vercel.app`
-- Release: v1.1.0 (git tag on `main`)
+- Release: v1.2.0 (git tag on `main`)
 
 ## Issues and fixes
 - Local start failed with "JwtStrategy requires a secret or key": `JWT_SECRET` was missing from the local `.env`. Added it and listed it in `.env.example`.
@@ -29,7 +30,8 @@
 - Merge conflict leftovers were committed in `App.jsx`. Vercel previews now build the client on every PR
 - The API changed `GET /books` to return `{ data, total, page, limit }` while the client expected an array, which blanked the catalog. The client now reads `res.data.data` and paginates through results.
 - Every catalogue card searched Open Library separately, which caused ERR_CONNECTION_TIMED_OUT. Covers now load directly by ISBN, with an optional coverUrl override and a letter tile fallback.
+- PR #29 merged while its Vercel check was failing due to a stray branch name (`feat/book-cover-component`) left in `client/src/index.css` during conflict resolution, breaking Lightning CSS minification. Vercel kept the prior successful deployment live until fixed in `fix/vercel-build`.
 
 ## Known follow-ups
 - `npm audit` reports vulnerabilities. Not fixed today, to avoid breaking upgrades.
-- The free Render plan sleeps when idle, so the first request can be slow.
+- The free Render plan sleeps when idle, causing a cold-start delay on first requests. Upgrade the plan or add a warm-up ping to mitigate.
