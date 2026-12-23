@@ -16,8 +16,10 @@ React (Vite), NestJS, TypeScript, PostgreSQL (Supabase), Prisma, JWT auth, Jest 
 - Registration and login with JWT (including password visibility toggle) and role-based access (patron, librarian)
 - Borrow requests with fine calculation and a librarian dashboard to approve, reject, lend, and return (`/librarian`)
 - Librarian book manager (`/librarian/books`): create, edit, and remove books. Removal is a soft delete, so request history is kept
-- Covers load by ISBN from Open Library, with an optional per-book cover URL and a letter tile fallback
-- Space booking with conflict detection
+- Covers are resolved on the server when a book is created without a cover URL and when its ISBN changes (ISBN first, then a title and author search), stored in `coverUrl`, and shown with a letter tile fallback
+- Space booking with conflict detection, including a list of your own bookings
+- Librarian bookings view (`/librarian/bookings`), read-only
+- Sorting on the catalogue, reading list, request lists and Manage Books, with success and error feedback on actions
 - Book reviews and star ratings (advanced feature)
 
 ## Screenshots
@@ -78,15 +80,21 @@ React (Vite), NestJS, TypeScript, PostgreSQL (Supabase), Prisma, JWT auth, Jest 
 
 </details>
 
+<details>
+<summary><strong>Librarian bookings</strong></summary>
+
+![Librarian bookings](docs/screenshots/librarian-bookings.png)
+
+</details>
+
 
 ## Setup
 1. Clone the repository.
-2. api: `cd api && npm install`, copy `.env.example` to `.env` and fill it in, then `npx prisma generate`, `npx prisma migrate dev`, `npx prisma db seed`, `npm run start:dev`
+2. api: `cd api && npm install`, copy `.env.example` to `.env` and point `DATABASE_URL` and `DIRECT_URL` at a local Postgres, for example `docker run --name lib-dev-db -e POSTGRES_PASSWORD=dev -e POSTGRES_DB=library_dev -p 5434:5432 -d postgres:16` with `postgresql://postgres:dev@localhost:5434/library_dev` for both. Do not point local development at the production database. Then run `npx prisma generate`, `npx prisma migrate dev`, `npx prisma db seed`, `npm run start:dev`
 3. client: `cd client && npm install`, create `.env` with `VITE_API_URL=http://localhost:3000`, then `npm run dev`
 
 ## Tests
 `cd api && npm test`
-Unit tests: `cd api && npm test`
 
 E2E tests need a local Postgres. They refuse to run against any non-local database.
 1. `docker run --name lib-test-db -e POSTGRES_PASSWORD=test -e POSTGRES_DB=library_test -p 5433:5432 -d postgres:16`
@@ -99,13 +107,14 @@ API (`api/.env`): `DATABASE_URL` (pooled connection), `DIRECT_URL` (direct conne
 Client (`client/.env`): `VITE_API_URL` (the API address).
 
 ## Known Limitations
-- `new Date().toISOString()` gives the UTC date, so the "past date" check can be off by a day near midnight in other time zones.
-- Times compare as strings, which only works for zero-padded HH:MM.
-- Free hosting: the API sleeps when idle, so the first request can take about a minute.
+- No cancellation flow exists for borrow requests or study-space bookings.
+- The librarian bookings view (`/librarian/bookings`) is read-only.
+- The API uses `new Date().toISOString()` for UTC dates, so the "past date" check can be off by a day near midnight in other time zones.
+- Times compare as strings, which only works for zero-padded `HH:MM`.
+- Free hosting: the Render API sleeps when idle, so the first request can take about a minute.
 - `npm audit` reports vulnerabilities that were not upgraded before submission, to avoid breaking changes.
-- E2E tests need a local Postgres (see Tests).
-- The book detail page shows a letter tile instead of a cover.
-- Covers come from Open Library by ISBN. A missing cover or an unreachable service falls back to a letter tile.
+- E2E tests need a local Postgres instance (see Tests).
+- Covers come from Open Library. The API tries the ISBN first and, if that fails, takes the first title and author match, which can be a different edition. Librarians can override any cover with a cover URL. A missing cover or an unreachable service falls back to a letter tile.
 - Emptying the cover URL field while editing a book does not clear an existing cover.
 
 ## API notes
@@ -114,7 +123,7 @@ Client (`client/.env`): `VITE_API_URL` (the API address).
 - `GET /genres` returns a plain array.
 - Librarian-only routes (`POST /books`, `PATCH /books/:id`, `DELETE /books/:id`, and request status updates) return 403 for patrons and 401 without a token.
 - `DELETE /books/:id` marks the book inactive instead of deleting it.
-- `POST /borrow-requests`, `PATCH /borrow-requests/:id/status`, and `POST /bookings` return `409` on business-rule conflicts (duplicate active borrow request, zero available copies on approval, concurrent status change, or overlapping space booking).
+- `POST /bookings` creates a space booking (409 on overlap), `GET /bookings/mine` lists the caller's bookings, and `GET /bookings` is librarian only.
 
 ## Schema Decisions
 ### Why Books Are Soft Deleted
