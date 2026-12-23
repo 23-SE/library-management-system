@@ -114,7 +114,7 @@ Client (`client/.env`): `VITE_API_URL` (the API address).
 - Free hosting: the Render API sleeps when idle, so the first request can take about a minute.
 - `npm audit` reports vulnerabilities that were not upgraded before submission, to avoid breaking changes.
 - E2E tests need a local Postgres instance (see Tests).
-- Covers come from Open Library. The API tries the ISBN first and, if that fails, takes the first title and author match, which can be a different edition. Librarians can override any cover with a cover URL. A missing cover or an unreachable service falls back to a letter tile.
+- Cover lookup trusts the ISBN. The API checks that an ISBN has 10 or 13 digits but not its check digit, and does not verify that the cover matches the title and author, so a mistyped ISBN can show another book's cover. Librarians can override any cover with a cover URL.
 - Emptying the cover URL field while editing a book does not clear an existing cover.
 
 ## API notes

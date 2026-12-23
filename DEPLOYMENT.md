@@ -39,3 +39,4 @@
 - The free Render plan sleeps when idle, causing a cold-start delay on first requests. Upgrade the plan or add a warm-up ping to mitigate.
 - Cancelling borrow requests or bookings is not built.
 - The API has no CI build.
+- Validate ISBN check digits (class-validator `@IsISBN()`) and verify the Open Library edition title before storing a cover.
