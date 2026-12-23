@@ -29,10 +29,9 @@
 - A build can succeed and still crash at load: `main.jsx` wrapped the app in an `AuthProvider` whose import was removed in a merge. Removed the unused wrapper.
 - Merge conflict leftovers were committed in `App.jsx` and fixed. Vercel preview builds now check the client on every pull request. The API has no CI build yet.
 - The API changed `GET /books` to return `{ data, total, page, limit }` while the client expected an array, which blanked the catalog. The client now reads `res.data.data` and paginates through results.
-- Every catalogue card searched Open Library separately in the browser, which caused `ERR_CONNECTION_TIMED_OUT`. The API now resolves each cover once when a book is created or its ISBN changes and stores it in `coverUrl`. The client shows `coverUrl`, then the ISBN cover URL, then a letter tile.
+- Every catalogue card searched Open Library separately in the browser, which caused `ERR_CONNECTION_TIMED_OUT`. The API now resolves a cover when a book is created without a cover URL and when its ISBN changes, and stores it in `coverUrl`. The client shows `coverUrl` when present, otherwise the ISBN cover URL, and falls back to a letter tile if the image fails to load.
 - v1.1.0 shipped an older `BookCard` that still searched Open Library per card and ignored the stored cover, because a conflict resolution kept the wrong file version. Found in a post-release check and fixed in v1.1.1 (#25) with a shared `BookCover` component.
 - PR #29 merged while its Vercel check was failing. A stray branch name left in `client/src/index.css` during conflict resolution broke CSS minification, so Vercel kept the previous deployment live. Fixed in #33 and later merges did not reach production until then.
-- Local development was pointed at the production Supabase database, so local tests wrote to live data. Local development now uses a Docker Postgres container (port 5434), and the e2e tests use a separate container (port 5433) and refuse to run against any non-local database.
 - Local development was pointed at the production Supabase database, so local tests wrote to live data. Local development now uses a Docker Postgres container (port 5434), and the e2e tests use a separate container (port 5433) and refuse to run against any non-local database.
 
 ## Known follow-ups

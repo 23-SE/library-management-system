@@ -16,11 +16,10 @@ React (Vite), NestJS, TypeScript, PostgreSQL (Supabase), Prisma, JWT auth, Jest 
 - Registration and login with JWT (including password visibility toggle) and role-based access (patron, librarian)
 - Borrow requests with fine calculation and a librarian dashboard to approve, reject, lend, and return (`/librarian`)
 - Librarian book manager (`/librarian/books`): create, edit, and remove books. Removal is a soft delete, so request history is kept
-- Covers are resolved once when a book is saved (by ISBN, then by title and author), stored in `coverUrl`, and shown with a letter tile fallback
+- Covers are resolved on the server when a book is created without a cover URL and when its ISBN changes (ISBN first, then a title and author search), stored in `coverUrl`, and shown with a letter tile fallback
 - Space booking with conflict detection, including a list of your own bookings
 - Librarian bookings view (`/librarian/bookings`), read-only
 - Sorting on the catalogue, reading list, request lists and Manage Books, with success and error feedback on actions
-- Space booking with conflict detection
 - Book reviews and star ratings (advanced feature)
 
 ## Screenshots
@@ -115,7 +114,7 @@ Client (`client/.env`): `VITE_API_URL` (the API address).
 - Free hosting: the Render API sleeps when idle, so the first request can take about a minute.
 - `npm audit` reports vulnerabilities that were not upgraded before submission, to avoid breaking changes.
 - E2E tests need a local Postgres instance (see Tests).
-- Covers come from Open Library by ISBN. A missing cover or an unreachable service falls back to a letter tile.
+- Covers come from Open Library. The API tries the ISBN first and, if that fails, takes the first title and author match, which can be a different edition. Librarians can override any cover with a cover URL. A missing cover or an unreachable service falls back to a letter tile.
 - Emptying the cover URL field while editing a book does not clear an existing cover.
 
 ## API notes
